@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BAROZA GROUP</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background: radial-gradient(circle at top, #0f2f23 0%, #000000 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-animations {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            animation: float 25s infinite linear;
+            bottom: -150px;
+        }
+
+        .square { border-radius: 8px; }
+        .circle { border-radius: 50%; }
+        .triangle { 
+            background: transparent; border: none;
+            width: 0; height: 0; 
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid rgba(255, 255, 255, 0.08); 
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; } 
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+
+        .shape:nth-child(1) { left: 5%; width: 90px; height: 90px; animation-duration: 22s; }
+        .shape:nth-child(2) { left: 15%; width: 50px; height: 50px; animation-delay: 2s; animation-duration: 18s; }
+        .shape:nth-child(3) { left: 25%; width: 110px; height: 110px; animation-delay: 5s; }
+        .shape:nth-child(4) { left: 35%; width: 40px; height: 40px; animation-delay: 8s; animation-duration: 15s; }
+        .shape:nth-child(5) { left: 45%; width: 80px; height: 80px; animation-delay: 3s; }
+        .shape:nth-child(6) { left: 55%; width: 100px; height: 100px; animation-delay: 10s; }
+        .shape:nth-child(7) { left: 65%; width: 45px; height: 45px; animation-delay: 1s; animation-duration: 20s; }
+        .shape:nth-child(8) { left: 75%; width: 120px; height: 120px; animation-delay: 12s; }
+        .shape:nth-child(9) { left: 85%; width: 60px; height: 60px; animation-delay: 6s; }
+        .shape:nth-child(10) { left: 95%; width: 90px; height: 90px; animation-delay: 15s; }
+
+        .logo-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 8px 22px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+            transition: 0.3s ease;
+            cursor: pointer;
+        }
+
+        .logo-container:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+        }
+
+        .logo { 
+            font-weight: 800; 
+            font-size: 20px; 
+            letter-spacing: 2px; 
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+        }
+
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 25px 60px; width: 100%; position: relative; z-index: 10; }
+        .nav-right { display: flex; align-items: center; gap: 30px; }
+        .menu a { margin: 0 15px; text-decoration: none; color: rgba(255, 255, 255, 0.8); font-size: 14px; transition: 0.3s; }
+        .menu a:hover { color: #ffffff; }
+        .lang-btn { padding: 6px 12px; background: rgba(255, 255, 255, 0.05); color: white; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 6px; cursor: pointer; font-size: 11px; transition: 0.3s; }
+        
+        .hero { text-align: center; margin-top: 80px; display: flex; flex-direction: column; align-items: center; position: relative; z-index: 10; padding: 0 20px; }
+        .hero h1 { font-size: 70px; font-weight: 800; letter-spacing: 5px; margin-bottom: 10px; }
+        .hero p { font-size: 17px; color: rgba(255, 255, 255, 0.7); max-width: 700px; line-height: 1.6; margin-bottom: 20px; }
+        
+        .main-btn { margin-top: 35px; padding: 14px 35px; font-size: 16px; font-weight: 600; background: #5865F2; color: #ffffff; border: none; border-radius: 10px; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+        .main-btn:hover { transform: scale(1.05); background: #4752c4; box-shadow: 0 10px 20px rgba(88, 101, 242, 0.3); }
+
+        .contact-form-section {
+            margin-top: 60px;
+            margin-bottom: 80px;
+            width: 100%;
+            max-width: 550px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 35px 30px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .contact-form-section h3 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-form-section .form-sub {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            border-color: #5865F2;
+            background: rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 0 3px rgba(88, 101, 242, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: #5865F2;
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            background: #4752c4;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(88, 101, 242, 0.4);
+        }
+
+        .form-status {
+            margin-top: 15px;
+            font-size: 13px;
+            padding: 10px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .form-status.success {
+            background: rgba(46, 204, 113, 0.2);
+            border: 1px solid #2ecc71;
+            color: #2ecc71;
+            display: block;
+        }
+
+        .form-status.error {
+            background: rgba(231, 76, 60, 0.2);
+            border: 1px solid #e74c3c;
+            color: #e74c3c;
+            display: block;
+        }
+
+        .reviews { margin-top: 40px; text-align: center; }
+        .avatars { display: flex; justify-content: center; margin-bottom: 12px; }
+        .avatars img { width: 38px; height: 38px; border-radius: 50%; border: 2px solid #000; margin-left: -12px; background: #333; object-fit: cover; }
+        .stars { color: #ffc107; font-size: 16px; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate { opacity: 0; animation: fadeInUp 0.8s ease-out forwards; }
+        .delay-nav { animation-delay: 0.2s; }
+        .delay-1 { animation-delay: 0.5s; }
+        .delay-2 { animation-delay: 0.7s; }
+        .delay-3 { animation-delay: 0.9s; }
+        .delay-4 { animation-delay: 1.1s; }
+        .delay-5 { animation-delay: 1.3s; }
+
+        @media (max-width: 600px) {
+            .navbar { padding: 20px; flex-direction: column; gap: 15px; }
+            .nav-right { flex-wrap: wrap; justify-content: center; gap: 15px; }
+            .menu a { margin: 0 8px; font-size: 12px; }
+            .hero h1 { font-size: 42px; }
+            .contact-form-section { margin: 40px 20px 60px; padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animations">
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape triangle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape triangle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+    </div>
+
+    <nav class="navbar animate delay-nav">
+        <div class="logo-container" onclick="goToHome()">
+            <div class="logo">BAROZA</div>
+        </div>
+        
+        <div class="nav-right">
+            <div class="menu">
+                <a href="project.html" id="m-home">โครงการ</a>
+                <a href="serve.html" id="m-product">บริการเสริม</a>
+                <a href="Operator.html" id="m-history">ผู้ดําเนินโครงการ</a>
+                <a href="contact.html" id="m-contact">ติดต่อ</a>
+            </div>
+            <button class="lang-btn" onclick="toggleLang()" id="btn-lang">🇹🇭 TH</button>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <h1 class="animate delay-1">BAROZA GROUP</h1>
+        
+        <p class="animate delay-2" id="hero-text">
+            บ้านพักพูลวิลล่าที่สงบและไม่มีใครก่อกวน อากาศดี ธรรมชาติสวย
+        </p>
+
+        <div class="reviews animate delay-3">
+            <div class="avatars">
+                <img src="https://cdn.phototourl.com/free/2026-03-29-e67daa7e-408c-450a-a87a-1a38530027df.jpg" alt="u1">
+                <img src="https://cdn.phototourl.com/free/2026-03-29-87013076-1887-4abc-a4a3-f3c2a0c26a05.jpg" alt="u2">
+                <img src="https://cdn.phototourl.com/free/2026-03-29-06219fe7-24cd-4e27-abdd-3759a8e7a8e5.jpg" alt="u3">
+                <img src="https://cdn.phototourl.com/free/2026-03-29-5c258f57-85c7-4562-b676-2c144aad2bdb.jpg" alt="u4">
+            </div>
+            <div class="stars">★ ★ ★ ★ ★</div>
+            <div class="user-count" id="user-stats" style="font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px;">
+                เรามีห้องพักเป็นบ้านแฝดและบ้านพูลวิลล่าขนาดใหญ่พร้อมสระน้ำในราคาถูก
+            </div>
+        </div>
+
+        <a href="https://www.facebook.com/nay.ci.rnant.daw.reuxng" target="_blank" class="main-btn animate delay-4" id="btn-start">
+            เริ่มต้นจองเลย! <span>→</span>
+        </a>
+
+        <div class="contact-form-section animate delay-5" id="contactFormSection">
+            <h3 id="formTitle">📩 คําเเนะนําสําหรับผู้ใช้บริการ</h3>
+            <p class="form-sub" id="formSub">เราจะนําคำแนะนำและข้อเสนอแนะของท่านมาปรับปรุงเพื่อให้บริการที่ดีที่สุด</p>
+            
+            <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="34e6b45b-2f8b-42f0-bfe0-f245465e9821">
+                <input type="hidden" name="to_email" value="borzakollantahouse@gmail.com">
+                <input type="hidden" name="subject" value="ติดต่อจากเว็บไซต์ BAROZA">
+                <input type="hidden" name="from_name" value="BAROZA Website">
+                <input type="hidden" name="redirect" value="https://web3forms.com/success">
+                
+                <div class="form-group">
+                    <label id="nameLabel">ชื่อของคุณ</label>
+                    <input type="text" name="name" id="name" required placeholder="เช่น สมชาย ใจดี">
+                </div>
+                <div class="form-group">
+                    <label id="emailLabel">อีเมล</label>
+                    <input type="email" name="email" id="email" required placeholder="example@email.com">
+                </div>
+                <div class="form-group">
+                    <label id="msgLabel">ข้อความ</label>
+                    <textarea name="message" id="message" required placeholder="คำแนะนำหรือข้อเสนอแนะ..."></textarea>
+                </div>
+                <input type="checkbox" name="botcheck" style="display: none;">
+                <button type="submit" class="submit-btn" id="submitBtn">ส่งข้อความ</button>
+                <div class="form-status" id="formStatus"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let isThai = true;
+        
+        function goToHome() {
+            window.location.href = 'baroza.html';
+        }
+        
+        function toggleLang() {
+            isThai = !isThai;
+            const btnLang = document.getElementById('btn-lang');
+            const mHome = document.getElementById('m-home');
+            const mProduct = document.getElementById('m-product');
+            const mHistory = document.getElementById('m-history');
+            const mContact = document.getElementById('m-contact');
+            const heroText = document.getElementById('hero-text');
+            const userStats = document.getElementById('user-stats');
+            const btnStart = document.getElementById('btn-start');
+            
+            const formTitle = document.getElementById('formTitle');
+            const formSub = document.getElementById('formSub');
+            const nameLabel = document.getElementById('nameLabel');
+            const emailLabel = document.getElementById('emailLabel');
+            const msgLabel = document.getElementById('msgLabel');
+            const submitBtn = document.getElementById('submitBtn');
+
+            if (isThai) {
+                btnLang.innerText = "🇹🇭 TH";
+                mHome.innerText = "โครงการ";
+                mProduct.innerText = "บริการเสริม";
+                mHistory.innerText = "ผู้ดําเนินโครงการ";
+                mContact.innerText = "ติดต่อ";
+                heroText.innerText = "บ้านพักพูลวิลล่าที่สงบและไม่มีใครก่อกวน อากาศดี ธรรมชาติสวย";
+                userStats.innerText = "เรามีห้องพักเป็นบ้านแฝดและบ้านพูลวิลล่าขนาดใหญ่พร้อมสระน้ำในราคาถูก";
+                btnStart.innerHTML = 'เริ่มต้นจองเลย! <span>→</span>';
+                
+                formTitle.innerText = "📩 คําเเนะนําสําหรับผู้ใช้บริการ";
+                formSub.innerText = "เราจะนําคำแนะนำและข้อเสนอแนะของท่านมาปรับปรุงเพื่อให้บริการที่ดีที่สุด";
+                nameLabel.innerText = "ชื่อของคุณ";
+                emailLabel.innerText = "อีเมล";
+                msgLabel.innerText = "ข้อความ";
+                submitBtn.innerText = "ส่งข้อความ";
+            } else {
+                btnLang.innerText = "🇺🇸 EN";
+                mHome.innerText = "Project";
+                mProduct.innerText = "Services";
+                mHistory.innerText = "Project Operator";
+                mContact.innerText = "Contact";
+                heroText.innerText = "A peaceful pool villa retreat with no disturbances, fresh air, and beautiful nature.";
+                userStats.innerText = "We offer twin houses and spacious pool villas with private pools at affordable prices.";
+                btnStart.innerHTML = 'Book Now! <span>→</span>';
+                
+                formTitle.innerText = "📩 A form for customers to give suggestions / feedback.";
+                formSub.innerText = "We are ready to take your feedback and suggestions for improvement.";
+                nameLabel.innerText = "Your Name";
+                emailLabel.innerText = "Email";
+                msgLabel.innerText = "Message";
+                submitBtn.innerText = "Send Message";
+            }
+        }
+
+        const form = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = document.querySelector('.submit-btn');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = isThai ? 'กำลังส่ง...' : 'Sending...';
+            submitBtn.disabled = true;
+            
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    formStatus.textContent = isThai ? '✅ ส่งข้อความสำเร็จ! เราจะนำคำแนะนำของท่านมาปรับปรุง' : '✅ Message sent successfully! We will take your feedback and suggestions for improvement.';
+                    formStatus.className = 'form-status success';
+                    form.reset();
+                    setTimeout(() => {
+                        formStatus.className = 'form-status';
+                    }, 5000);
+                } else {
+                    throw new Error(result.message || 'Something went wrong');
+                }
+            } catch (error) {
+                formStatus.textContent = isThai ? '❌ เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง' : '❌ An error occurred. Please try again.';
+                formStatus.className = 'form-status error';
+                setTimeout(() => {
+                    formStatus.className = 'form-status';
+                }, 3000);
+            } finally {
+                submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

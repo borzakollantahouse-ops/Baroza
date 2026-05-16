@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Baroza</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+  background: radial-gradient(circle at top, #0f2f23 0%, #000000 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.bg-art-container {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-20px) rotate(2deg); } }
+
+.bg-rect { position: absolute; border: 1px solid white; animation: float 8s infinite ease-in-out; }
+.rect-1 { width: 300px; height: 300px; top: 10%; left: -50px; opacity: 0.5; }
+.rect-2 { width: 200px; height: 200px; bottom: 20%; right: 10%; animation-delay: -2s; }
+.rect-3 { width: 150px; height: 150px; top: 40%; left: 60%; animation-delay: -4s; border-style: dashed; }
+
+.sun-line { position: absolute; top: 15%; left: 15%; width: 80px; height: 80px; border: 2px solid white; border-radius: 50%; }
+.cloud-line { position: absolute; top: 10%; right: 10%; width: 120px; stroke: white; fill: none; stroke-width: 1.5; }
+.palm-tree { position: absolute; bottom: 0; right: 5%; width: 250px; transform-origin: bottom center; }
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30px 60px;
+}
+
+.logo-box {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 10px 25px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  text-decoration: none; 
+  color: white;
+  font-weight: 800;
+  font-size: 22px;
+  transition: 0.3s;
+  display: inline-block;
+}
+.logo-box:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.05);
+}
+
+.lang-btn {
+  padding: 8px 18px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.05);
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.lang-btn:hover { background: white; color: black; }
+
+.hero { text-align: center; margin-top: 50px; margin-bottom: 60px; }
+.hero h1 { font-size: 70px; font-weight: 800; }
+.hero p { color: #ccc; font-size: 18px; }
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    padding: 0 20px 100px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 20px;
+    text-decoration: none;
+    color: white;
+    transition: 0.4s;
+}
+.card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+.card img { width: 100%; height: 200px; object-fit: cover; border-radius: 18px; margin-bottom: 15px; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.animate { animation: fadeIn 0.8s ease-out forwards; }
+</style>
+</head>
+
+<body>
+
+<div class="bg-art-container">
+    <div class="bg-rect rect-1"></div>
+    <div class="bg-rect rect-2"></div>
+    <div class="bg-rect rect-3"></div>
+    <div class="sun-line"></div>
+    <svg class="cloud-line" viewBox="0 0 24 24"><path d="M17.5,19c-3,0-5.5-2.4-5.5-5.5c0-0.1,0-0.2,0-0.2c-0.6-0.1-1.3-0.2-2-0.2c-2.8,0-5,2.2-5,5s2.2,5,5,5h7.5c2.5,0,4.5-2,4.5-4.5S20,14,17.5,14"/></svg>
+    <svg class="palm-tree" viewBox="0 0 100 100" preserveAspectRatio="xMinYMax meet">
+        <path d="M50,100 Q45,70 50,30" fill="none" stroke="white" stroke-width="2" /> 
+        <g stroke="white" fill="none" stroke-width="1.5">
+          <path d="M50,30 Q70,20 85,40" /><path d="M50,30 Q30,20 15,40" /><path d="M50,30 Q75,40 70,60" /><path d="M50,30 Q25,40 30,60" /><path d="M50,30 Q50,5 65,10" />
+        </g>
+    </svg>
+</div>
+
+<nav class="navbar animate">
+  <a href="baroza.html" class="logo-box">BAROZA</a>
+  <button class="lang-btn" onclick="toggleLang()" id="langBtn">🇹🇭 TH</button>
+</nav>
+
+<header class="hero animate">
+  <h1 id="title">โครงการของเรา</h1>
+  <p id="subtitle">เรามีความยินดีที่จะนำเสนอโครงการต่างๆ หลายโครงการให้ท่านพิจารณา</p>
+</header>
+
+<main class="container animate">
+  <a href="Twin House.html" class="card">
+  <img src="https://cdn.phototourl.com/free/2026-03-30-01cf34f4-9d7a-4232-995b-fe35b57a1609.jpg" alt="Mountainscape">
+  <div class="card-content">
+    <h3 class="p-title" data-th="บ้านเเฝด" data-en="Semi detached home">บ้านเเฝด</h3>
+    <p class="p-desc" data-th="บ้านแฝด มี 4 ห้องนอน 4 ห้องน้ำ 4 ห้องนั่งเล่น แต่แยกเป็นหลังอิสระ" data-en="Semi Detached  Hose with 4 bedroom,4 bathrooms, and 4 living rooms, separated independently.">บ้านแฝด มี 4 ห้องนอน 4 ห้องน้ำ 4 ห้องนั่งเล่น แต่แยกเป็นหลังอิสระ</p>
+  </div>
+  
+  <a href="Baan Phlu Villa.html" class="card">
+    <img src="https://cdn.phototourl.com/free/2026-03-30-282fbe93-ede1-4f36-a015-39b2a4b3ad6c.jpg">
+    <h3 class="p-title" data-th="บ้านสไตล์พูลวิลล่า" data-en="Ban Pool Villa">บ้านสไตล์พูลวิลล่า</h3>
+    <p class="p-desc" data-th="บ้านสไตล์พูลวิลล่า 2 ชั้น มีสระว่ายน้ำภายในตัวบ้าน ออกแบบให้หรูหราและเป็นส่วนตัว เหมาะสำหรับการพักผ่อนและการอยู่อาศัยอย่างสะดวกสบาย" data-en="A two story pool villa featuring a private swimming pool within the residence, designed with elegance and exclusivity, ideal for both relaxation and comfortable living.">บ้านสไตล์พูลวิลล่า 2 ชั้น มีสระว่ายน้ำภายในตัวบ้าน ออกแบบให้หรูหราและเป็นส่วนตัว เหมาะสำหรับการพักผ่อนและการอยู่อาศัยอย่างสะดวกสบาย</p>
+  </a>
+
+  <a href="place3.html" class="card">
+    <img src="https://images.unsplash.com/photo-1514924013411-cbf25faa35bb?auto=format&fit=crop&w=500">
+    <h3 class="p-title" data-th="test" data-en="test">test</h3>
+    <p class="p-desc" data-th="test" data-en="test">เtest</p>
+  </a>
+
+  <a href="place4.html" class="card">
+    <img src="https://images.unsplash.com/photo-1590791483838-8e6f1f44d18c?auto=format&fit=crop&w=500">
+    <h3 class="p-title" data-th="test" data-en="test">test</h3>
+    <p class="p-desc" data-th="test" data-en="test">test</p>
+  </a>
+
+  <a href="place5.html" class="card">
+    <img src="https://images.unsplash.com/photo-1598971842886-090c29124a9e?auto=format&fit=crop&w=500">
+    <h3 class="p-title" data-th="test" data-en="test">test</h3>
+    <p class="p-desc" data-th="test" data-en="test">test</p>
+  </a>
+
+  <a href="place6.html" class="card">
+    <img src="https://images.unsplash.com/photo-1588612140670-36e4f352be53?auto=format&fit=crop&w=500">
+    <h3 class="p-title" data-th="test" data-en="test">test</h3>
+    <p class="p-desc" data-th="test" data-en="test">test</p>
+  </a>
+</main>
+
+<script>
+let isThai = true;
+function toggleLang() {
+  isThai = !isThai;
+  const btn = document.getElementById("langBtn");
+  const title = document.getElementById("title");
+  const subtitle = document.getElementById("subtitle");
+
+  if (isThai) {
+    btn.innerText = "🇹🇭 TH";
+    title.innerText = "โครงการของเรา";
+    subtitle.innerText = "เรามีความยินดีที่จะนำเสนอโครงการต่างๆ หลายโครงการให้ท่านพิจารณา";
+  } else {
+    btn.innerText = "🇺🇸 EN";
+    title.innerText = "Our Project";
+    subtitle.innerText = "We are pleased to present several projects for your consideration.";
+  }
+
+  document.querySelectorAll('.p-title').forEach(el => el.innerText = isThai ? el.getAttribute('data-th') : el.getAttribute('data-en'));
+  document.querySelectorAll('.p-desc').forEach(el => el.innerText = isThai ? el.getAttribute('data-th') : el.getAttribute('data-en'));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Owner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', sans-serif; 
+        }
+
+        body {
+            background: radial-gradient(circle at top, #0a1a14 0%, #000000 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-animations {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-svg {
+            position: absolute;
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 1.5;
+            animation: float linear infinite;
+            bottom: -150px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.5; }
+            90% { opacity: 0.5; }
+            100% { transform: translateY(-130vh) rotate(360deg); opacity: 0; }
+        }
+
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 20px 60px; 
+            position: relative; 
+            z-index: 10; 
+        }
+
+        .logo-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 8px 22px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .logo-container:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+        }
+
+        .logo { 
+            font-weight: 800; 
+            font-size: 22px; 
+            letter-spacing: 2px; 
+            color: #ffffff; 
+            text-decoration: none; 
+        }
+
+        .cards-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 80px auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: rgba(20, 20, 30, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 32px;
+            padding: 35px 30px;
+            width: 320px;
+            text-align: center;
+            transition: 0.3s ease;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: rgba(30, 30, 45, 0.7);
+            border-color: rgba(255, 215, 0, 0.3);
+        }
+
+        .avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 20px;
+            border: 3px solid rgba(255, 215, 0, 0.4);
+            background: #1a1a2a;
+        }
+
+        .name {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: transparent;
+            border: none;
+            color: white;
+            text-align: center;
+            width: 100%;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.5px;
+            cursor: text;
+        }
+
+        .name:focus {
+            outline: none;
+            text-shadow: 0 0 8px rgba(255,215,0,0.4);
+        }
+
+        .card-sub {
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.45);
+            letter-spacing: 2px;
+            margin-top: 5px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 780px) {
+            .cards-container {
+                gap: 25px;
+                margin: 50px auto;
+            }
+            .card {
+                width: 280px;
+                padding: 25px 20px;
+            }
+            .name {
+                font-size: 18px;
+            }
+            .avatar {
+                width: 110px;
+                height: 110px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .cards-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                width: 300px;
+            }
+            .navbar {
+                padding: 20px 30px;
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animations">
+        <svg class="floating-svg" style="left: 5%; width: 40px; animation-duration: 18s;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+        <svg class="floating-svg" style="left: 15%; width: 60px; animation-duration: 25s; animation-delay: 2s;" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>
+        <svg class="floating-svg" style="left: 25%; width: 30px; animation-duration: 20s; animation-delay: 5s;" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/></svg>
+        <svg class="floating-svg" style="left: 45%; width: 50px; animation-duration: 22s; animation-delay: 1s;" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><path d="M15 17.5L12 9l-3 3M8 6h5l2 3"/></svg>
+        <svg class="floating-svg" style="left: 65%; width: 45px; animation-duration: 19s; animation-delay: 7s;" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <svg class="floating-svg" style="left: 85%; width: 35px; animation-duration: 24s; animation-delay: 3s;" viewBox="0 0 24 24"><circle cx="19" cy="18" r="3"/><path d="M10 18V12L14 8h4l2 3"/></svg>
+        <svg class="floating-svg" style="left: 95%; width: 55px; animation-duration: 21s; animation-delay: 9s;" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    </div>
+
+    <nav class="navbar animate">
+        <a href="baroza.html" style="text-decoration: none;">
+            <div class="logo-container">
+                <span class="logo">BAROZA</span>
+            </div>
+        </a>
+        <div style="width: 90px;"></div>
+    </nav>
+
+    <div class="cards-container">
+        <div class="card animate" style="animation-delay: 0.1s;">
+            <img class="avatar" src="https://busy-gray-tufhmuqcu6.edgeone.app/F.jpg" alt="avatar">
+            <input type="text" class="name" id="name1" value="Mr.Jiranan Dowruang" maxlength="30">
+            <div class="card-sub">✦ Project Owner ✦</div>
+        </div>
+
+        <div class="card animate" style="animation-delay: 0.2s;">
+            <img class="avatar" src="https://peculiar-maroon-borcapij6v.edgeone.app/M.jpg" alt="avatar">
+            <input type="text" class="name" id="name2" value="Ms.Natchaya Dowruang" maxlength="30">
+            <div class="card-sub">✦ Project Owner ✦</div>
+        </div>
+    </div>
+
+    <script>
+        localStorage.removeItem('cardName1');
+        localStorage.removeItem('cardName2');
+        
+        const name1 = document.getElementById('name1');
+        const name2 = document.getElementById('name2');
+        
+        if (name1) name1.value = "Mr.Jiranan Dowruang";
+        if (name2) name2.value = "Ms.Natchaya Dowruang";
+        
+        function saveNamesToLocalStorage() {
+            if (name1) localStorage.setItem('cardName1', name1.value);
+            if (name2) localStorage.setItem('cardName2', name2.value);
+        }
+
+        if (name1) name1.addEventListener('input', saveNamesToLocalStorage);
+        if (name2) name2.addEventListener('input', saveNamesToLocalStorage);
+    </script>
+</body>
+</html>

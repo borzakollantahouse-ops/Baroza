@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        
+        body {
+            background: radial-gradient(circle at top, #0f2f23 0%, #000000 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .bg-animations {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-svg {
+            position: absolute;
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.12);
+            stroke-width: 1.5;
+            animation: float linear infinite;
+            bottom: -150px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-130vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Navbar --- */
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 20px 60px; 
+            position: relative; 
+            z-index: 10; 
+        }
+
+        .logo-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 8px 22px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+        }
+
+        .logo { font-weight: 800; font-size: 22px; letter-spacing: 2px; color: #ffffff; text-decoration: none; }
+
+        .lang-btn { 
+            padding: 8px 18px; 
+            background: rgba(255, 255, 255, 0.1); 
+            color: white; 
+            border: 1px solid rgba(255, 255, 255, 0.3); 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: 0.3s; 
+        }
+
+        .hero { 
+            text-align: center; 
+            margin: 40px 0 20px 0; 
+            z-index: 10; 
+            position: relative;
+        }
+        .hero h1 { font-size: 48px; margin-bottom: 10px; font-weight: 800; }
+        .hero p { font-size: 18px; color: rgba(255, 255, 255, 0.7); }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(400px, 420px)); 
+            gap: 30px;
+            padding: 0 40px 80px 40px;
+            max-width: 1100px;
+            margin: 50px auto 0 auto;
+            justify-content: center; 
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: 0.4s ease;
+            text-align: center;
+            width: 100%;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        .card-content { padding: 30px; }
+        .card-content h3 { margin-bottom: 12px; color: #fff; font-size: 22px; font-weight: 700; }
+        .card-content p { font-size: 15px; color: rgba(255, 255, 255, 0.6); line-height: 1.6; }
+
+        @media (max-width: 850px) {
+            .card-container { grid-template-columns: 1fr; max-width: 420px; }
+            .navbar { padding: 20px 30px; }
+        }
+
+        .animate { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animations">
+        <!-- แถวที่ 1 -->
+        <svg class="floating-svg" style="left: 5%; width: 40px; animation-duration: 18s;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+        <svg class="floating-svg" style="left: 15%; width: 60px; animation-duration: 25s; animation-delay: 2s;" viewBox="0 0 24 24"><path d="M12 2L2 22h20L12 2z"/></svg>
+        <svg class="floating-svg" style="left: 25%; width: 30px; animation-duration: 20s; animation-delay: 5s;" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/></svg>
+        
+        <svg class="floating-svg" style="left: 45%; width: 50px; animation-duration: 22s; animation-delay: 1s;" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><path d="M15 17.5L12 9l-3 3M8 6h5l2 3"/></svg>
+        <svg class="floating-svg" style="left: 65%; width: 45px; animation-duration: 19s; animation-delay: 7s;" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        
+        <svg class="floating-svg" style="left: 85%; width: 35px; animation-duration: 24s; animation-delay: 3s;" viewBox="0 0 24 24"><circle cx="19" cy="18" r="3"/><path d="M10 18V12L14 8h4l2 3"/></svg>
+        <svg class="floating-svg" style="left: 95%; width: 55px; animation-duration: 21s; animation-delay: 9s;" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+    </div>
+
+    <nav class="navbar animate">
+        <a href="baroza.html" style="text-decoration: none;">
+            <div class="logo-container">
+                <span class="logo">BAROZA</span>
+            </div>
+        </a>
+        <button class="lang-btn" onclick="toggleLanguage()" id="langBtn">🇹🇭 TH</button>
+    </nav>
+
+    <div class="hero animate" style="animation-delay: 0.2s;">
+        <h1 id="heroTitle">บริการเสริม</h1>
+        <p id="heroDesc">ยกระดับความสะดวกสบายด้วยบริการของเรา</p>
+    </div>
+
+    <div class="card-container animate" style="animation-delay: 0.4s;">
+        <div class="card">
+            <img src="https://fond-brown-lonofnxwgj.edgeone.app/โทร-removebg-preview.png" class="card-img">
+            <div class="card-content">
+                <h3 class="card-title">การรับผู้พักในบริเวณเกาะลันตาใหญ่เเละเกาะลันตาน้อย(สงวนสิทธิ์สําหรับผู้พักเท่านั้น)</h3>
+                <p class="card-desc">ผู้ใช้บริการBAROZAสามารถให้ทางรีสอร์ทสามารถรับไปส่งภายในเกาะลันตาใหญ่หรือเกาะลันตาน้อยเเละสามารถย้ายของหรือขนของได้</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://uptight-ivory-bswraiezcx.edgeone.app/เครื่องซักผ้า-removebg-preview.png" class="card-img">
+            <div class="card-content">
+                <h3 class="card-title">การบริการซักผ้ารีดผ้าด่วน</h3>
+                <p class="card-desc">ทางเราทะมีตระกร้าให้ท่าน1ตระกล้าต่อห้องทางเราจะไปเก็บตระกร้าไปซักเเละรีดทุกวันพุธเวลา8โมงเช้าเเละมาส่งผ้าภายในวันพุธก่อนเวลา5โมง</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://illegal-sapphire-zwtamahie1.edgeone.app/รถ.png" class="card-img">
+            <div class="card-content">
+                <h3 class="card-title">บริการเช่ารถ</h3>
+                <p class="card-desc">เรามีรถมอเตอร์ไซให้ท่านได้เช่าคือ Honda Click 160 (ราคาไม่เเน่นอน)</p>
+            </div>
+        </div>
+        <div class="card">
+            <img src="https://giant-amethyst-ags0was9j6.edgeone.app/สระนํ้า.jpg" class="card-img">
+            <div class="card-content">
+                <h3 class="card-title">บริการดูเเลสระนํ้าเเละระบบนํ้าต่าง</h3>
+                <p class="card-desc">เรามีบริการดูเเลสระนํ้าในบ้านพูลวิวล่าหรือผู้เช่าสามารถจ้างบริษัทมาบํารุงรักษาสระนํ้าก็ได้หรือให้ทางเราดูเเลให้ได้</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentLang = 'TH';
+        const translations = {
+            TH: {
+                heroTitle: "บริการเสริม",
+                heroDesc: "เรามีการให้ท่านได้เลือกอย่างมากมาย",
+                cardTitles: ["การรับผู้พักในบริเวณเกาะลันตาใหญ่เเละเกาะลันตาน้อย(สงวนสิทธิ์สําหรับผู้พักเท่านั้น)", "การบริการซักผ้ารีดผ้าด่วน", "บริการเช่ารถ", "บริการดูเเลสระนํ้าเเละระบบนํ้าต่างๆ"],
+                cardDescs: [
+                    "ผู้ใช้บริการBAROZAสามารถให้ทางรีสอร์ทสามารถรับไปส่งภายในเกาะลันตาใหญ่หรือเกาะลันตาน้อยเเละสามารถย้ายของหรือขนของได้",
+                    "ทางเราทะมีตระกร้าให้ท่าน1ตระกล้าต่อห้องทางเราจะไปเก็บตระกร้าไปซักเเละรีดทุกวันพุธเวลา8โมงเช้าเเละมาส่งผ้าภายในวันพุธก่อนเวลา5โมง",
+                    "เรามีรถมอเตอร์ไซให้ท่านได้เช่าคือ Honda Click 160  (ราคาไม่เเน่นอน)",
+                    "เรามีบริการดูเเลสระนํ้าในบ้านพูลวิวล่าหรือผู้เช่าสามารถจ้างบริษัทมาบํารุงรักษาสระนํ้าก็ได้หรือให้ทางเราดูเเลให้ได้"
+                ]
+            },
+            EN: {
+                heroTitle: "Our Services",
+                heroDesc: "Enhance your convenience with our premium solutions.",
+                cardTitles: ["Guest transfer service (Koh Lanta Yai/Noi)", "The express laundry and ironing service", "Car rental service", "Swimming pool and water systems maintenance"],
+                cardDescs: [
+                    "If a service user cannot find a vehicle, BAROZA can arrange to pick them up and transport their belongings within Koh Lanta Yai and Koh Lanta Noi area.",
+                    "We provide one basket per room. Collection every Wednesday at 8:00 AM, returned by 5:00 PM the same day.",
+                    "We have a motorcycle available for rent: Honda Click 160 (price may vary).",
+                    "We provide pool maintenance services for the Pool View Villa or handle the maintenance for you."
+                ]
+            }
+        };
+
+        function toggleLanguage() {
+            const btn = document.getElementById('langBtn');
+            const title = document.getElementById('heroTitle');
+            const desc = document.getElementById('heroDesc');
+            const cardTitles = document.querySelectorAll('.card-title');
+            const cardDescs = document.querySelectorAll('.card-desc');
+
+            currentLang = (currentLang === 'TH') ? 'EN' : 'TH';
+            btn.innerHTML = (currentLang === 'TH') ? '🇹🇭 TH' : '🇺🇸 EN';
+
+            title.innerHTML = translations[currentLang].heroTitle;
+            desc.innerHTML = translations[currentLang].heroDesc;
+
+            cardTitles.forEach((el, i) => { if(el) el.innerHTML = translations[currentLang].cardTitles[i]; });
+            cardDescs.forEach((el, i) => { if(el) el.innerHTML = translations[currentLang].cardDescs[i]; });
+        }
+    </script>
+</body>
+</html>

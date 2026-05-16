@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact BAROZA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-color: radial-gradient(circle at top, #0f2f23 0%, #000000 100%);
+            --text-color: #ffffff;
+            --accent-color: #00f2fe;
+        }
+
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+            font-family: 'Poppins', 'Kanit', sans-serif; 
+        }
+
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bg-animations {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            animation: float 25s infinite linear;
+            bottom: -150px;
+        }
+        .square { border-radius: 8px; }
+        .circle { border-radius: 50%; }
+        .triangle { 
+            background: transparent; border: none;
+            width: 0; height: 0; 
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid rgba(255, 255, 255, 0.08); 
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; } 
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+        .shape:nth-child(1) { left: 5%; width: 90px; height: 90px; animation-duration: 22s; }
+        .shape:nth-child(2) { left: 15%; width: 50px; height: 50px; animation-delay: 2s; animation-duration: 18s; }
+        .shape:nth-child(3) { left: 25%; width: 110px; height: 110px; animation-delay: 5s; }
+        .shape:nth-child(4) { left: 35%; width: 40px; height: 40px; animation-delay: 8s; animation-duration: 15s; }
+        .shape:nth-child(5) { left: 45%; width: 80px; height: 80px; animation-delay: 3s; }
+
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 25px 60px; 
+            z-index: 10; 
+            position: relative; 
+        }
+        .logo-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 8px 22px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .logo-container:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+        .logo { font-weight: 800; font-size: 20px; letter-spacing: 2px; color: #ffffff; }
+
+        .contact-section {
+            height: calc(100vh - 100px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 5;
+            position: relative;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 40px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            width: 95%;
+            max-width: 600px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .contact-card h2 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            background: linear-gradient(135deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .info-list {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .info-list p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 12px 0;
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding-bottom: 8px;
+        }
+
+        .info-list strong { color: var(--accent-color); font-weight: 400; }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+            color: white !important;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            transition: 0.3s all ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 160px;
+        }
+
+        .social-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+            border-color: white;
+        }
+
+        .btn-booking {
+            background: var(--accent-color);
+            color: #000 !important;
+            font-weight: 700;
+            border: none;
+        }
+
+        .btn-booking:hover {
+            background: #ffffff;
+            box-shadow: 0 0 15px var(--accent-color);
+        }
+
+        .btn-maps {
+            border-color: #34A853;
+        }
+
+        .btn-maps:hover { background: #34A853; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; }
+            .contact-card { padding: 30px; }
+            .info-list p { font-size: 14px; flex-direction: column; }
+            .social-btn { width: 100%; min-width: unset; }
+        }
+
+        .nav-anim, .card-anim, .info-item, .tagline-anim, .btn-anim {
+            opacity: 0;
+            visibility: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-animations">
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape triangle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo-container nav-anim" onclick="location.href='baroza.html'">
+            <div class="logo">BAROZA</div>
+        </div>
+    </nav>
+
+    <main class="contact-section">
+        <div class="contact-card card-anim">
+            <h2>Contact Us</h2>
+            
+            <div class="info-list">
+                <p class="info-item"><strong>Email:</strong> barozalanta@gmail.com</p>
+                <p class="info-item"><strong>Phone:</strong> 081-970-2845</p>
+                <p class="info-item"><strong>WhatsApp:</strong> +66 81 970 2845</p>
+                <p class="info-item"><strong>Address:</strong> 29/1  Lanta Baroza Lanta House</p>
+            </div>
+
+            <p class="tagline-anim" style="font-size: 13px; color: rgba(255,255,255,0.4); letter-spacing: 2px; margin-bottom: 10px;">FOLLOW US AT</p>
+            
+            <div class="btn-group">
+                <a href="https://www.facebook.com/nay.ci.rnant.daw.reuxng" class="social-btn btn-anim" target="_blank">Facebook</a>
+                <a href="https://maps.app.goo.gl/nkPtURgd64jWaweF9" class="social-btn btn-maps btn-anim" target="_blank">Google Maps</a>
+                <a href="https://www.booking.com/Share-wiOS8MJ" class="social-btn btn-booking btn-anim" target="_blank">Book Now</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        window.addEventListener('load', () => {
+            if (typeof gsap !== 'undefined') {
+                const tl = gsap.timeline();
+
+                gsap.set(".nav-anim, .card-anim, .info-item, .tagline-anim, .btn-anim", { visibility: "visible" });
+
+                tl.fromTo(".nav-anim", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.8, ease: "power3.out" });
+                
+                tl.fromTo(".card-anim", { y: 50, scale: 0.95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 1, ease: "power4.out" }, "-=0.4");
+                
+                tl.fromTo(".info-item", { x: -20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, stagger: 0.1 }, "-=0.6");
+                
+                tl.fromTo(".tagline-anim", { opacity: 0 }, { opacity: 1, duration: 0.5 }, "-=0.3");
+                
+                tl.fromTo(".btn-anim", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.15, ease: "back.out(1.7)" }, "-=0.4");
+            } else {
+                document.querySelectorAll('.nav-anim, .card-anim, .info-item, .tagline-anim, .btn-anim').forEach(el => {
+                    el.style.opacity = "1";
+                    el.style.visibility = "visible";
+                });
+            }
+        });
+    </script>
+</body>
+</html>

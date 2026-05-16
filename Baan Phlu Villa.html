@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pool Villa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: radial-gradient(circle at top, #0f2f23 0%, #000000 100%);
+            --text-color: #ffffff;
+            --accent-glow: rgba(255, 255, 255, 0.2);
+            --btn-purple: #5865F2;
+        }
+
+        body.night-mode {
+            --bg-color: radial-gradient(circle at top, #05100d 0%, #000000 100%);
+            --accent-glow: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Kanit', sans-serif; transition: all 0.4s ease; }
+        
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .bg-animations {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            animation: float 25s infinite linear;
+            bottom: -150px;
+        }
+        .square { border-radius: 8px; }
+        .circle { border-radius: 50%; }
+        .triangle { 
+            background: transparent; border: none;
+            width: 0; height: 0; 
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid rgba(255, 255, 255, 0.08); 
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; } 
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+        .shape:nth-child(1) { left: 5%; width: 90px; height: 90px; animation-duration: 22s; }
+        .shape:nth-child(2) { left: 15%; width: 50px; height: 50px; animation-delay: 2s; animation-duration: 18s; }
+        .shape:nth-child(3) { left: 25%; width: 110px; height: 110px; animation-delay: 5s; }
+        .shape:nth-child(4) { left: 35%; width: 40px; height: 40px; animation-delay: 8s; animation-duration: 15s; }
+        .shape:nth-child(5) { left: 45%; width: 80px; height: 80px; animation-delay: 3s; }
+        .shape:nth-child(6) { left: 55%; width: 100px; height: 100px; animation-delay: 10s; }
+        .shape:nth-child(7) { left: 65%; width: 45px; height: 45px; animation-delay: 1s; animation-duration: 20s; }
+        .shape:nth-child(8) { left: 75%; width: 120px; height: 120px; animation-delay: 12s; }
+        .shape:nth-child(9) { left: 85%; width: 60px; height: 60px; animation-delay: 6s; }
+        .shape:nth-child(10) { left: 95%; width: 90px; height: 90px; animation-delay: 15s; }
+        
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 25px 60px; 
+            z-index: 10; 
+            position: relative; 
+        }
+        .logo-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 8px 22px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .logo-container:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+        }
+        .logo { font-weight: 800; font-size: 20px; letter-spacing: 2px; color: #ffffff; }
+        
+        .lang-btn { 
+            padding: 6px 12px; 
+            background: rgba(255, 255, 255, 0.05);
+            color: white; 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            cursor: pointer; 
+            font-size: 11px;
+            transition: 0.3s;
+        }
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .hero { 
+            height: 90vh;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            z-index: 10; 
+            padding: 0 20px;
+            position: relative;
+        }
+        .hero h1 { font-size: clamp(40px, 8vw, 90px); font-weight: 800; letter-spacing: 5px; margin-bottom: 15px; }
+        .hero p { font-size: 17px; color: rgba(255, 255, 255, 0.7); max-width: 700px; line-height: 1.6; margin-bottom: 25px; }
+        .sub-text { font-size: 15px; color: rgba(255, 255, 255, 0.6); max-width: 800px; line-height: 1.6; margin-bottom: 30px; }
+        
+        .toggle-container { display: flex; gap: 15px; margin-top: 10px; }
+        .mode-btn {
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .mode-btn.active { background: #ffffff; color: #000; border-color: #ffffff; }
+
+        .zigzag-container { max-width: 1100px; margin: 100px auto; padding: 0 20px; position: relative; z-index: 5; }
+        .zigzag-item { display: flex; align-items: center; gap: 60px; margin-bottom: 150px; }
+        .zigzag-item:nth-child(even) { flex-direction: row-reverse; }
+        .gallery-container {
+            flex: 1;
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .gallery-slider {
+            position: relative;
+            width: 100%;
+        }
+        .gallery-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .gallery-slide {
+            min-width: 100%;
+            cursor: pointer;
+        }
+        .gallery-slide img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-prev, .gallery-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 50%;
+            z-index: 10;
+            transition: 0.3s;
+        }
+        .gallery-prev:hover, .gallery-next:hover {
+            background: rgba(0,0,0,0.9);
+        }
+        .gallery-prev { left: 15px; }
+        .gallery-next { right: 15px; }
+        .gallery-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .content-box { flex: 1; }
+        .content-box h2 { font-size: 36px; margin-bottom: 20px; font-weight: 600; }
+        .content-box p { font-size: 18px; color: rgba(255,255,255,0.7); line-height: 1.8; }
+
+        .view-gallery-section {
+            max-width: 1100px;
+            margin: 80px auto 120px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+            text-align: center;
+        }
+        .view-gallery-title {
+            font-size: 42px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .view-gallery-sub {
+            font-size: 16px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+        .view-gallery-container {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.3);
+        }
+        .view-gallery-slider {
+            position: relative;
+            width: 100%;
+        }
+        .view-gallery-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .view-gallery-slide {
+            min-width: 100%;
+            cursor: pointer;
+        }
+        .view-gallery-slide img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+        .view-gallery-prev, .view-gallery-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 15px 22px;
+            cursor: pointer;
+            font-size: 24px;
+            border-radius: 50%;
+            z-index: 10;
+            transition: 0.3s;
+        }
+        .view-gallery-prev:hover, .view-gallery-next:hover {
+            background: rgba(0,0,0,0.9);
+        }
+        .view-gallery-prev { left: 20px; }
+        .view-gallery-next { right: 20px; }
+        .view-gallery-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            z-index: 10;
+        }
+        .view-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .view-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 1000; display: none;
+            justify-content: center; align-items: center; backdrop-filter: blur(10px);
+        }
+        .lightbox.active { display: flex; }
+        .lightbox-content { position: relative; max-width: 90%; max-height: 80%; display: flex; justify-content: center; }
+        .lightbox-img { max-width: 100%; max-height: 80vh; border-radius: 10px; object-fit: contain; }
+        .close-btn { position: absolute; top: -50px; right: 0; color: white; font-size: 40px; cursor: pointer; }
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.1); color: white; border: none; padding: 20px;
+            cursor: pointer; font-size: 24px; border-radius: 50%;
+        }
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .prev-btn { left: -80px; }
+        .next-btn { right: -80px; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; }
+            .zigzag-item, .zigzag-item:nth-child(even) { flex-direction: column; text-align: center; gap: 40px; }
+            .gallery-slide img, .view-gallery-slide img { height: 300px; }
+            .prev-btn { left: -40px; }
+            .next-btn { right: -40px; }
+            .view-gallery-title { font-size: 32px; }
+            .view-gallery-prev, .view-gallery-next { padding: 10px 16px; font-size: 18px; }
+        }
+
+        .animate { opacity: 0; animation: fadeInUp 0.8s ease-out forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .delay-nav { animation-delay: 0.2s; }
+        .delay-1 { animation-delay: 0.5s; }
+        .delay-2 { animation-delay: 0.7s; }
+        .delay-3 { animation-delay: 0.9s; }
+        .delay-4 { animation-delay: 1.1s; }
+    </style>
+</head>
+<body>
+    <div class="bg-animations">
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape triangle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape triangle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+    </div>
+
+    <nav class="navbar animate delay-nav">
+        <div class="logo-container" onclick="goToHome()">
+            <div class="logo">BAROZA</div>
+        </div>
+        <button class="lang-btn" id="btn-lang" onclick="toggleLang()">🇹🇭 TH</button>
+    </nav>
+
+    <div class="hero">
+        <h1 class="animate delay-1" id="hero-title">บ้านพูลวิลล่า</h1>
+        <p class="animate delay-2" id="hero-text">บ้านพูลวิลล่า 2 ชั้น ที่สงบเงียบ ความเป็นส่วนตัวสูง และมาพร้อมความสะดวกสบาย พร้อมสระน้ำและพื้นที่ใช้สอยจำนวนมาก</p>
+        <div class="sub-text animate delay-3" id="user-stats">
+            มาพร้อมสระว่ายน้ำ 2 ห้องนอน 3 ห้องน้ำ (พร้อมเครื่องทำน้ำอุ่น) ห้องนั่งเล่นและห้องครัวมีแอร์ 24,000 BTU ห้องนอนมีแอร์ 18,000 BTU และห้องนอนมาพร้อมห้องน้ำในตัว
+        </div>
+        <div class="toggle-container animate delay-4">
+            <button class="mode-btn active" id="day-btn" onclick="setMode('day')">☀️ กลางวัน</button>
+            <button class="mode-btn" id="night-btn" onclick="setMode('night')">🌙 กลางคืน</button>
+        </div>
+    </div>
+
+    <div class="zigzag-container">
+        <div class="zigzag-item">
+            <div class="gallery-container" data-gallery="front">
+                <div class="gallery-slider">
+                    <button class="gallery-prev" onclick="changeGallerySlide('front', -1)">❮</button>
+                    <button class="gallery-next" onclick="changeGallerySlide('front', 1)">❯</button>
+                    <div class="gallery-slides" id="gallerySlides_front">
+                        <div class="gallery-slide" onclick="openLightbox('front', 0)">
+                            <img src="https://cdn.phototourl.com/member/2026-05-12-c73168e0-9cc5-4e97-9648-c3e2e199d954.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/member/2026-05-12-c73168e0-9cc5-4e97-9648-c3e2e199d954.jpg"
+                                 data-night="https://cdn.phototourl.com/free/2026-05-11-4cb5bc89-b240-4a3f-bc12-6dee439f17be.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('front', 1)">
+                            <img src="https://cdn.phototourl.com/member/2026-05-12-84af4518-a8d8-4128-8d6c-9598d09aea92.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/member/2026-05-12-84af4518-a8d8-4128-8d6c-9598d09aea92.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-11-bcd69a6f-eb03-4887-9c6a-b652fc01efe5.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('front', 2)">
+                            <img src="https://cdn.phototourl.com/member/2026-05-12-70b4afde-fba7-4e7b-8546-3277847e91c9.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/member/2026-05-12-70b4afde-fba7-4e7b-8546-3277847e91c9.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-11-277bd667-a41c-4cb7-995c-a5802a5af7a9.jpg">
+                        </div>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots_front"></div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2 id="z1-t">พื้นที่หน้าบ้าน</h2>
+                <p id="z1-p">มีพื้นที่จอดทั้งด้านนอกบ้านและภายในบ้าน (หน้าบ้าน)</p>
+            </div>
+        </div>
+
+        <div class="zigzag-item">
+            <div class="gallery-container" data-gallery="kitchen">
+                <div class="gallery-slider">
+                    <button class="gallery-prev" onclick="changeGallerySlide('kitchen', -1)">❮</button>
+                    <button class="gallery-next" onclick="changeGallerySlide('kitchen', 1)">❯</button>
+                    <div class="gallery-slides" id="gallerySlides_kitchen">
+                        <div class="gallery-slide" onclick="openLightbox('kitchen', 0)">
+                            <img src="https://cdn.phototourl.com/free/2026-05-11-389771b0-40b7-4e3f-abfe-0c9a4a1b9a27.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/free/2026-05-11-389771b0-40b7-4e3f-abfe-0c9a4a1b9a27.jpg"
+                                 data-night="https://cdn.phototourl.com/free/2026-05-11-9a583509-2c1b-4536-8952-f15ceb7d9b0b.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('kitchen', 1)">
+                            <img src="https://cdn.phototourl.com/free/2026-05-11-27300809-3fd1-4cde-aa19-7a70783c03d2.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/free/2026-05-11-27300809-3fd1-4cde-aa19-7a70783c03d2.jpg"
+                                 data-night="https://cdn.phototourl.com/free/2026-05-11-a62c6a7b-1c21-42bb-8850-d78b7a1e5e6a.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('kitchen', 2)">
+                            <img src="https://cdn.phototourl.com/free/2026-05-11-b34e94ab-9cd0-43dc-9e63-9445ecc164bc.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/free/2026-05-11-b34e94ab-9cd0-43dc-9e63-9445ecc164bc.jpg"
+                                 data-night="https://cdn.phototourl.com/free/2026-05-11-75a1177f-f58e-456f-b9a3-9eb4319354fe.jpg">
+                        </div>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots_kitchen"></div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2 id="z2-t">สระว่ายน้ำส่วนตัว</h2>
+                <p id="z2-p">สระว่ายน้ำขนาดกลางพร้อมอุปกรณ์พักผ่อนพร้อมให้ท่านได้พักผ่อนกัน</p>
+            </div>
+        </div>
+
+        <div class="zigzag-item">
+            <div class="gallery-container" data-gallery="bedroom">
+                <div class="gallery-slider">
+                    <button class="gallery-prev" onclick="changeGallerySlide('bedroom', -1)">❮</button>
+                    <button class="gallery-next" onclick="changeGallerySlide('bedroom', 1)">❯</button>
+                    <div class="gallery-slides" id="gallerySlides_bedroom">
+                        <div class="gallery-slide" onclick="openLightbox('bedroom', 0)">
+                            <img src="https://improved-brown-xgvlzwjkoc.edgeone.app/ห้องนั้งเล่น.jpg" class="mode-img"
+                                 data-day="https://improved-brown-xgvlzwjkoc.edgeone.app/ห้องนั้งเล่น.jpg"
+                                 data-night="https://improved-brown-xgvlzwjkoc.edgeone.app/ห้องนั้งเล่น.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('bedroom', 1)">
+                            <img src="https://careful-peach-mbjlgw0shg.edgeone.app/ห้องนั้งเล่น&ห้องครัว.jpg" class="mode-img"
+                                 data-day="https://careful-peach-mbjlgw0shg.edgeone.app/ห้องนั้งเล่น&ห้องครัว.jpg"
+                                 data-night="https://careful-peach-mbjlgw0shg.edgeone.app/ห้องนั้งเล่น&ห้องครัว.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('bedroom', 2)">
+                            <img src="https://annoyed-peach-gbxbqepdwi.edgeone.app/ห้องครัว&ห้องนั้งเล่น.jpg" class="mode-img"
+                                 data-day="https://annoyed-peach-gbxbqepdwi.edgeone.app/ห้องครัว&ห้องนั้งเล่น.jpg"
+                                 data-night="https://annoyed-peach-gbxbqepdwi.edgeone.app/ห้องครัว&ห้องนั้งเล่น.jpg">
+                        </div>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots_bedroom"></div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2 id="z3-t">ห้องนั่งเล่น & ห้องครัว</h2>
+                <p id="z3-p">ห้องนั่งเล่นและห้องครัวขนาดใหญ่มาพร้อมแอร์ขนาด 24,000 BTU และอุปกรณ์ในการประกอบอาหาร ตู้เย็น โต๊ะอาหารมาพร้อมเก้าอี้ 4 ตัว เตาแก๊ส มาพร้อมเครื่องดูดควัน แก้วน้ำ จานอาหาร ช้อนส้อม เครื่องปิ้งขนมปัง กาน้ำร้อน มีด หม้อ และกระทะ</p>
+            </div>
+        </div>
+
+        <div class="zigzag-item">
+            <div class="gallery-container" data-gallery="bathroom">
+                <div class="gallery-slider">
+                    <button class="gallery-prev" onclick="changeGallerySlide('bathroom', -1)">❮</button>
+                    <button class="gallery-next" onclick="changeGallerySlide('bathroom', 1)">❯</button>
+                    <div class="gallery-slides" id="gallerySlides_bathroom">
+                        <div class="gallery-slide" onclick="openLightbox('bathroom', 0)">
+                            <img src="https://cdn.phototourl.com/free/2026-05-11-7f26c3df-60d5-4cbc-bb73-9406b2f273cf.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/free/2026-05-11-7f26c3df-60d5-4cbc-bb73-9406b2f273cf.jpg"
+                                 data-night="https://cdn.phototourl.com/free/2026-05-11-7f26c3df-60d5-4cbc-bb73-9406b2f273cf.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('bathroom', 1)">
+                            <img src="https://cdn.phototourl.com/free/2026-05-11-cb5e002d-fbca-418a-a9a0-2997d2ab03ad.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/free/2026-05-11-cb5e002d-fbca-418a-a9a0-2997d2ab03ad.jpg"
+                                 data-night="https://cdn.phototourl.com/free/2026-05-11-cb5e002d-fbca-418a-a9a0-2997d2ab03ad.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('bathroom', 2)">
+                            <img src="https://cdn.phototourl.com/free/2026-05-11-38a9bd5c-af9e-40d0-a360-e09910622a86.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/free/2026-05-11-38a9bd5c-af9e-40d0-a360-e09910622a86.jpg"
+                                 data-night="https://cdn.phototourl.com/free/2026-05-11-38a9bd5c-af9e-40d0-a360-e09910622a86.jpg">
+                        </div>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots_bathroom"></div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2 id="z4-t">ห้องนอน</h2>
+                <p id="z4-p">ห้องนอนที่มาพร้อมเตียงขนาดคิงไซส์และมีห้องน้ำในตัว แอร์ 18,000 BTU และระเบียงส่วนตัว</p>
+            </div>
+        </div>
+
+        <div class="zigzag-item">
+            <div class="gallery-container" data-gallery="balcony">
+                <div class="gallery-slider">
+                    <button class="gallery-prev" onclick="changeGallerySlide('balcony', -1)">❮</button>
+                    <button class="gallery-next" onclick="changeGallerySlide('balcony', 1)">❯</button>
+                    <div class="gallery-slides" id="gallerySlides_balcony">
+                        <div class="gallery-slide" onclick="openLightbox('balcony', 0)">
+                            <img src="https://cdn.phototourl.com/member/2026-05-11-70329304-bc60-4ab5-898a-d5dc4df26aa3.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/member/2026-05-11-70329304-bc60-4ab5-898a-d5dc4df26aa3.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-11-70329304-bc60-4ab5-898a-d5dc4df26aa3.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('balcony', 1)">
+                            <img src="https://cdn.phototourl.com/member/2026-05-11-7d2d071f-596f-45a0-a63b-3a7dcf7ff68a.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/member/2026-05-11-7d2d071f-596f-45a0-a63b-3a7dcf7ff68a.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-11-7d2d071f-596f-45a0-a63b-3a7dcf7ff68a.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('balcony', 2)">
+                            <img src="https://cdn.phototourl.com/member/2026-05-11-1434080a-4ed3-4d7d-82bb-f190cb6ef7d7.jpg" class="mode-img"
+                                 data-day="https://cdn.phototourl.com/member/2026-05-11-1434080a-4ed3-4d7d-82bb-f190cb6ef7d7.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-11-1434080a-4ed3-4d7d-82bb-f190cb6ef7d7.jpg">
+                        </div>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots_balcony"></div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2 id="z5-t">ห้องน้ำที่ติดกับห้องนอนและชั้นล่าง</h2>
+                <p id="z5-p">ห้องน้ำมีเครื่องทำน้ำอุ่น 2 ห้อง และไม่มีเครื่องทำน้ำอุ่น 1 ห้อง คือห้องน้ำชั้นล่างที่อยู่ตรงห้องนั่งเล่นและห้องครัว</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="view-gallery-section animate delay-4">
+        <h2 class="view-gallery-title" id="view-title">😶‍🌫️บรรยากาศรอบบ้านและแสงสนธยา</h2>
+        <p class="view-gallery-sub" id="view-sub">สัมผัสความสงบ ธรรมชาติสวย ลมเย็นสบาย</p>
+        
+        <div class="view-gallery-container">
+            <div class="view-gallery-slider">
+                <button class="view-gallery-prev" onclick="changeViewSlide(-1)">❮</button>
+                <button class="view-gallery-next" onclick="changeViewSlide(1)">❯</button>
+                <div class="view-gallery-slides" id="viewGallerySlides">
+                    <div class="view-gallery-slide" onclick="openViewLightbox(0)">
+                        <img src="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg" class="view-img"
+                             data-day="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg"
+                             data-night="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg">
+                    </div>
+                    <div class="view-gallery-slide" onclick="openViewLightbox(1)">
+                        <img src="https://small-gold-kowuvf17fn.edgeone.app/บรรยากาศ1.jpg" class="view-img"
+                             data-day="https://small-gold-kowuvf17fn.edgeone.app/บรรยากาศ1.jpg"
+                             data-night="https://small-gold-kowuvf17fn.edgeone.app/บรรยากาศ1.jpg">
+                    </div>
+                    <div class="view-gallery-slide" onclick="openViewLightbox(2)">
+                        <img src="https://cdn.phototourl.com/member/2026-05-14-6e7ec7b3-16fa-45a4-b7c4-bc9c89e57f1f.jpg" class="view-img"
+                             data-day="https://cdn.phototourl.com/member/2026-05-14-6e7ec7b3-16fa-45a4-b7c4-bc9c89e57f1f.jpg"
+                             data-night="https://cdn.phototourl.com/member/2026-05-14-6e7ec7b3-16fa-45a4-b7c4-bc9c89e57f1f.jpg">
+                    </div>
+                    <div class="view-gallery-slide" onclick="openViewLightbox(3)">
+                        <img src="https://cdn.phototourl.com/member/2026-05-14-7fbdea86-d89e-4a4f-944f-ee25cbfb3f27.jpg" class="view-img"
+                             data-day="https://cdn.phototourl.com/member/2026-05-14-7fbdea86-d89e-4a4f-944f-ee25cbfb3f27.jpg"
+                             data-night="https://cdn.phototourl.com/member/2026-05-14-7fbdea86-d89e-4a4f-944f-ee25cbfb3f27.jpg">
+                    </div>
+                    <div class="view-gallery-slide" onclick="openViewLightbox(4)">
+                        <img src="https://cdn.phototourl.com/member/2026-05-14-187db657-f693-447f-9c73-848e5dbe1150.jpg" class="view-img"
+                             data-day="https://cdn.phototourl.com/member/2026-05-14-187db657-f693-447f-9c73-848e5dbe1150.jpg"
+                             data-night="https://cdn.phototourl.com/member/2026-05-14-187db657-f693-447f-9c73-848e5dbe1150.jpg">
+                    </div>
+                    <div class="view-gallery-slide" onclick="openViewLightbox(5)">
+                        <img src="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg" class="view-img"
+                             data-day="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg"
+                             data-night="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg">
+                    </div>
+                </div>
+                <div class="view-gallery-dots" id="viewGalleryDots"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <span class="close-btn" onclick="closeLightbox()">&times;</span>
+            <button class="nav-btn prev-btn" onclick="changeLightboxImage(-1)">&#10094;</button>
+            <img src="" class="lightbox-img" id="lightbox-img">
+            <button class="nav-btn next-btn" onclick="changeLightboxImage(1)">&#10095;</button>
+        </div>
+    </div>
+
+    <script>
+        let isThai = true;
+        
+        let galleries = {
+            front: { images: [], currentSlide: 0 },
+            kitchen: { images: [], currentSlide: 0 },
+            bedroom: { images: [], currentSlide: 0 },
+            bathroom: { images: [], currentSlide: 0 },
+            balcony: { images: [], currentSlide: 0 }
+        };
+        
+        let viewImages = [];
+        let viewCurrentSlide = 0;
+        let currentGallery = 'front';
+        let isViewGalleryActive = false;
+        let lightboxIndex = 0;
+
+        function goToHome() {
+            window.location.href = 'baroza.html';
+        }
+
+        function loadAllImages() {
+            for (let g in galleries) {
+                const slides = document.querySelectorAll(`#gallerySlides_${g} .mode-img`);
+                galleries[g].images = Array.from(slides);
+                initGalleryDots(g);
+            }
+            const viewSlides = document.querySelectorAll('#viewGallerySlides .view-img');
+            viewImages = Array.from(viewSlides);
+            initViewDots();
+        }
+
+        function initViewDots() {
+            const slides = document.querySelectorAll('#viewGallerySlides .view-gallery-slide');
+            const dotsContainer = document.getElementById('viewGalleryDots');
+            if (!dotsContainer) return;
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('view-dot');
+                if (i === viewCurrentSlide) dot.classList.add('active');
+                dot.onclick = () => {
+                    viewCurrentSlide = i;
+                    updateViewGallery();
+                };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateViewGallery() {
+            const slidesContainer = document.getElementById('viewGallerySlides');
+            const dots = document.querySelectorAll('.view-dot');
+            slidesContainer.style.transform = `translateX(-${viewCurrentSlide * 100}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === viewCurrentSlide);
+            });
+        }
+
+        function changeViewSlide(direction) {
+            const slides = document.querySelectorAll('#viewGallerySlides .view-gallery-slide');
+            const total = slides.length;
+            viewCurrentSlide = (viewCurrentSlide + direction + total) % total;
+            updateViewGallery();
+        }
+
+        function openViewLightbox(index) {
+            isViewGalleryActive = true;
+            lightboxIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            if (viewImages[lightboxIndex]) {
+                lightboxImg.src = viewImages[lightboxIndex].src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function changeGallerySlide(galleryId, direction) {
+            const slides = document.querySelectorAll(`#gallerySlides_${galleryId} .gallery-slide`);
+            const total = slides.length;
+            galleries[galleryId].currentSlide = (galleries[galleryId].currentSlide + direction + total) % total;
+            updateGallery(galleryId);
+        }
+
+        function updateGallery(galleryId) {
+            const slidesContainer = document.getElementById(`gallerySlides_${galleryId}`);
+            const dots = document.querySelectorAll(`#galleryDots_${galleryId} .dot`);
+            const current = galleries[galleryId].currentSlide;
+            if (slidesContainer) {
+                slidesContainer.style.transform = `translateX(-${current * 100}%)`;
+            }
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === current);
+            });
+        }
+
+        function initGalleryDots(galleryId) {
+            const slides = document.querySelectorAll(`#gallerySlides_${galleryId} .gallery-slide`);
+            const dotsContainer = document.getElementById(`galleryDots_${galleryId}`);
+            if (!dotsContainer) return;
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === galleries[galleryId].currentSlide) dot.classList.add('active');
+                dot.onclick = () => {
+                    galleries[galleryId].currentSlide = i;
+                    updateGallery(galleryId);
+                };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function openLightbox(galleryId, index) {
+            isViewGalleryActive = false;
+            currentGallery = galleryId;
+            galleries[galleryId].currentSlide = index;
+            lightboxIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const imgs = galleries[galleryId].images;
+            if (imgs[index]) {
+                lightboxImg.src = imgs[index].src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function changeLightboxImage(step) {
+            if (isViewGalleryActive) {
+                lightboxIndex += step;
+                if (lightboxIndex >= viewImages.length) lightboxIndex = 0;
+                if (lightboxIndex < 0) lightboxIndex = viewImages.length - 1;
+                document.getElementById('lightbox-img').src = viewImages[lightboxIndex].src;
+            } else {
+                const g = galleries[currentGallery];
+                if (!g.images.length) return;
+                lightboxIndex += step;
+                if (lightboxIndex >= g.images.length) lightboxIndex = 0;
+                if (lightboxIndex < 0) lightboxIndex = g.images.length - 1;
+                document.getElementById('lightbox-img').src = g.images[lightboxIndex].src;
+            }
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function setMode(mode) {
+            const body = document.body;
+            const dayBtn = document.getElementById('day-btn');
+            const nightBtn = document.getElementById('night-btn');
+            const allImages = document.querySelectorAll('.mode-img, .view-img');
+
+            if (mode === 'night') {
+                body.classList.add('night-mode');
+                nightBtn.classList.add('active');
+                dayBtn.classList.remove('active');
+                allImages.forEach(img => {
+                    const nightSrc = img.getAttribute('data-night');
+                    if (nightSrc) img.src = nightSrc;
+                });
+            } else {
+                body.classList.remove('night-mode');
+                dayBtn.classList.add('active');
+                nightBtn.classList.remove('active');
+                allImages.forEach(img => {
+                    const daySrc = img.getAttribute('data-day');
+                    if (daySrc) img.src = daySrc;
+                });
+            }
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (isViewGalleryActive) {
+                    document.getElementById('lightbox-img').src = viewImages[lightboxIndex].src;
+                } else {
+                    const g = galleries[currentGallery];
+                    if (g.images[lightboxIndex]) {
+                        document.getElementById('lightbox-img').src = g.images[lightboxIndex].src;
+                    }
+                }
+            }
+            for (let g in galleries) updateGallery(g);
+        }
+
+        function toggleLang() {
+            isThai = !isThai;
+            const btnLang = document.getElementById('btn-lang');
+            const heroTitle = document.getElementById('hero-title');
+            const heroText = document.getElementById('hero-text');
+            const userStats = document.getElementById('user-stats');
+            const viewTitle = document.getElementById('view-title');
+            const viewSub = document.getElementById('view-sub');
+            
+            const z1t = document.getElementById('z1-t'), z1p = document.getElementById('z1-p');
+            const z2t = document.getElementById('z2-t'), z2p = document.getElementById('z2-p');
+            const z3t = document.getElementById('z3-t'), z3p = document.getElementById('z3-p');
+            const z4t = document.getElementById('z4-t'), z4p = document.getElementById('z4-p');
+            const z5t = document.getElementById('z5-t'), z5p = document.getElementById('z5-p');
+            
+            if (isThai) {
+                btnLang.innerText = "🇹🇭 TH";
+                heroTitle.innerText = "บ้านพูลวิลล่า";
+                heroText.innerText = "บ้านพูลวิลล่า 2 ชั้น ที่สงบเงียบ ความเป็นส่วนตัวสูง และมาพร้อมความสะดวกสบาย พร้อมสระน้ำและพื้นที่ใช้สอยจำนวนมาก";
+                userStats.innerText = "มาพร้อมสระว่ายน้ำ 2 ห้องนอน 3 ห้องน้ำ (พร้อมเครื่องทำน้ำอุ่น) ห้องนั่งเล่นและห้องครัวมีแอร์ 24,000 BTU ห้องนอนมีแอร์ 18,000 BTU และห้องนอนมาพร้อมห้องน้ำในตัว";
+                viewTitle.innerText = "😶‍🌫️บรรยากาศรอบบ้านและแสงสนธยา";
+                viewSub.innerText = "สัมผัสความสงบ ธรรมชาติสวย ลมเย็นสบาย";
+                z1t.innerText = "พื้นที่หน้าบ้าน"; 
+                z1p.innerText = "มีพื้นที่จอดทั้งด้านนอกบ้านและภายในบ้าน (หน้าบ้าน)";
+                z2t.innerText = "สระว่ายน้ำส่วนตัว"; 
+                z2p.innerText = "สระว่ายน้ำขนาดกลางพร้อมอุปกรณ์พักผ่อนพร้อมให้ท่านได้พักผ่อนกัน";
+                z3t.innerText = "ห้องนั่งเล่น & ห้องครัว"; 
+                z3p.innerText = "ห้องนั่งเล่นและห้องครัวขนาดใหญ่มาพร้อมแอร์ขนาด 24,000 BTU และอุปกรณ์ในการประกอบอาหาร ตู้เย็น โต๊ะอาหารมาพร้อมเก้าอี้ 4 ตัว เตาแก๊ส มาพร้อมเครื่องดูดควัน แก้วน้ำ จานอาหาร ช้อนส้อม เครื่องปิ้งขนมปัง กาน้ำร้อน มีด หม้อ และกระทะ";
+                z4t.innerText = "ห้องนอน"; 
+                z4p.innerText = "ห้องนอนที่มาพร้อมเตียงขนาดคิงไซส์และมีห้องน้ำในตัว แอร์ 18,000 BTU และระเบียงส่วนตัว";
+                z5t.innerText = "ห้องน้ำที่ติดกับห้องนอนและชั้นล่าง"; 
+                z5p.innerText = "ห้องน้ำมีเครื่องทำน้ำอุ่น 2 ห้อง และไม่มีเครื่องทำน้ำอุ่น 1 ห้อง คือห้องน้ำชั้นล่างที่อยู่ตรงห้องนั่งเล่นและห้องครัว";
+            } else {
+                btnLang.innerText = "🇺🇸 EN";
+                heroTitle.innerText = "Pool Villa";
+                heroText.innerText = "A serene, two-story pool villa offering high privacy and premium comfort, featuring a private pool and expansive living areas.";
+                userStats.innerText = "Featuring a private swimming pool, this villa offers 2 bedrooms and 3 bathrooms equipped with water heaters. The spacious living room and kitchen are cooled by a 24,000 BTU air conditioner, while each bedroom includes an en-suite bathroom and an 18,000 BTU AC unit.";
+                viewTitle.innerText = "😶‍🌫️ Evening Atmosphere & Nature Views";
+                viewSub.innerText = "Feel the peace, the beautiful nature, and the cool, gentle breeze.";
+                z1t.innerText = "Front Yard"; 
+                z1p.innerText = "There is parking space both outside the house and inside the house (in the front yard).";
+                z2t.innerText = "Private swimming pool"; 
+                z2p.innerText = "A medium-sized swimming pool equipped with relaxation facilities, waiting for you to enjoy your leisure time.";
+                z3t.innerText = "Living room & kitchen"; 
+                z3p.innerText = "The large living room and kitchen are equipped with a 24,000 BTU air conditioner and cooking essentials, including a refrigerator, dining table with 4 chairs, gas stove with exhaust hood, drinking glasses, dinner plates, spoons and forks, toaster, hot water kettle, knife, pots, and pans.";
+                z4t.innerText = "Bedroom with ensuite bathroom"; 
+                z4p.innerText = "The bedroom comes with a king-size bed, an ensuite bathroom, an 18,000 BTU air conditioner, and a private balcony.";
+                z5t.innerText = "Bathroom attached to bedroom & downstairs bathroom"; 
+                z5p.innerText = "There are two bathrooms with water heaters, and one bathroom without a water heater, which is the downstairs bathroom located next to the living room and kitchen.";
+            }
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+
+        window.onload = () => {
+            loadAllImages();
+        };
+    </script>
+</body>
+</html>

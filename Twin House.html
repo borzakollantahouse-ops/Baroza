@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twin House</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&family=Kanit:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: radial-gradient(circle at top, #0f2f23 0%, #000000 100%);
+            --text-color: #ffffff;
+            --accent-glow: rgba(255, 255, 255, 0.2);
+            --btn-purple: #5865F2;
+        }
+
+        body.night-mode {
+            --bg-color: radial-gradient(circle at top, #05100d 0%, #000000 100%);
+            --accent-glow: rgba(255, 255, 255, 0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', 'Kanit', sans-serif; transition: all 0.4s ease; }
+        
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            width: 100vw;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        .bg-animations {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; pointer-events: none;
+        }
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.08); 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+            animation: float 25s infinite linear;
+            bottom: -150px;
+        }
+        .square { border-radius: 8px; }
+        .circle { border-radius: 50%; }
+        .triangle { 
+            background: transparent; border: none;
+            width: 0; height: 0; 
+            border-left: 40px solid transparent;
+            border-right: 40px solid transparent;
+            border-bottom: 70px solid rgba(255, 255, 255, 0.08); 
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.6; } 
+            90% { opacity: 0.6; }
+            100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+        }
+        .shape:nth-child(1) { left: 5%; width: 90px; height: 90px; animation-duration: 22s; }
+        .shape:nth-child(2) { left: 15%; width: 50px; height: 50px; animation-delay: 2s; animation-duration: 18s; }
+        .shape:nth-child(3) { left: 25%; width: 110px; height: 110px; animation-delay: 5s; }
+        .shape:nth-child(4) { left: 35%; width: 40px; height: 40px; animation-delay: 8s; animation-duration: 15s; }
+        .shape:nth-child(5) { left: 45%; width: 80px; height: 80px; animation-delay: 3s; }
+        .shape:nth-child(6) { left: 55%; width: 100px; height: 100px; animation-delay: 10s; }
+        .shape:nth-child(7) { left: 65%; width: 45px; height: 45px; animation-delay: 1s; animation-duration: 20s; }
+        .shape:nth-child(8) { left: 75%; width: 120px; height: 120px; animation-delay: 12s; }
+        .shape:nth-child(9) { left: 85%; width: 60px; height: 60px; animation-delay: 6s; }
+        .shape:nth-child(10) { left: 95%; width: 90px; height: 90px; animation-delay: 15s; }
+        
+        .navbar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 25px 60px; 
+            z-index: 10; 
+            position: relative; 
+        }
+        .logo-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(10px);
+            padding: 8px 22px; 
+            border-radius: 12px; 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+        .logo-container:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.02);
+        }
+        .logo { font-weight: 800; font-size: 20px; letter-spacing: 2px; color: #ffffff; }
+        
+        .lang-btn { 
+            padding: 6px 12px; 
+            background: rgba(255, 255, 255, 0.05);
+            color: white; 
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 6px;
+            cursor: pointer; 
+            font-size: 11px;
+            transition: 0.3s;
+        }
+        .lang-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .hero { 
+            height: 90vh;
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            z-index: 10; 
+            padding: 0 20px;
+            position: relative;
+        }
+        .hero h1 { font-size: clamp(40px, 8vw, 90px); font-weight: 800; letter-spacing: 5px; margin-bottom: 15px; }
+        .hero p { font-size: 17px; color: rgba(255, 255, 255, 0.7); max-width: 700px; line-height: 1.6; margin-bottom: 25px; }
+        .sub-text { font-size: 15px; color: rgba(255, 255, 255, 0.6); max-width: 800px; line-height: 1.6; margin-bottom: 30px; }
+        
+        .toggle-container { display: flex; gap: 15px; margin-top: 10px; }
+        .mode-btn {
+            padding: 12px 28px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .mode-btn.active { background: #ffffff; color: #000; border-color: #ffffff; }
+
+        .zigzag-container { max-width: 1100px; margin: 100px auto; padding: 0 20px; position: relative; z-index: 5; }
+        .zigzag-item { display: flex; align-items: center; gap: 60px; margin-bottom: 150px; }
+        .zigzag-item:nth-child(even) { flex-direction: row-reverse; }
+        .gallery-container {
+            flex: 1;
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .gallery-slider {
+            position: relative;
+            width: 100%;
+        }
+        .gallery-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .gallery-slide {
+            min-width: 100%;
+            cursor: pointer;
+        }
+        .gallery-slide img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-prev, .gallery-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 20px;
+            border-radius: 50%;
+            z-index: 10;
+            transition: 0.3s;
+        }
+        .gallery-prev:hover, .gallery-next:hover {
+            background: rgba(0,0,0,0.9);
+        }
+        .gallery-prev { left: 15px; }
+        .gallery-next { right: 15px; }
+        .gallery-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            z-index: 10;
+        }
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .content-box { flex: 1; }
+        .content-box h2 { font-size: 36px; margin-bottom: 20px; font-weight: 600; }
+        .content-box p { font-size: 18px; color: rgba(255,255,255,0.7); line-height: 1.8; }
+
+        .view-gallery-section {
+            max-width: 1100px;
+            margin: 80px auto 120px;
+            padding: 0 20px;
+            position: relative;
+            z-index: 5;
+            text-align: center;
+        }
+        .view-gallery-title {
+            font-size: 42px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffffff, #a0a0a0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .view-gallery-sub {
+            font-size: 16px;
+            color: rgba(255,255,255,0.6);
+            margin-bottom: 50px;
+            letter-spacing: 1px;
+        }
+        .view-gallery-container {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0,0,0,0.3);
+        }
+        .view-gallery-slider {
+            position: relative;
+            width: 100%;
+        }
+        .view-gallery-slides {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        .view-gallery-slide {
+            min-width: 100%;
+            cursor: pointer;
+        }
+        .view-gallery-slide img {
+            width: 100%;
+            height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+        .view-gallery-prev, .view-gallery-next {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: none;
+            padding: 15px 22px;
+            cursor: pointer;
+            font-size: 24px;
+            border-radius: 50%;
+            z-index: 10;
+            transition: 0.3s;
+        }
+        .view-gallery-prev:hover, .view-gallery-next:hover {
+            background: rgba(0,0,0,0.9);
+        }
+        .view-gallery-prev { left: 20px; }
+        .view-gallery-next { right: 20px; }
+        .view-gallery-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            z-index: 10;
+        }
+        .view-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .view-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .lightbox {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); z-index: 1000; display: none;
+            justify-content: center; align-items: center; backdrop-filter: blur(10px);
+        }
+        .lightbox.active { display: flex; }
+        .lightbox-content { position: relative; max-width: 90%; max-height: 80%; display: flex; justify-content: center; }
+        .lightbox-img { max-width: 100%; max-height: 80vh; border-radius: 10px; object-fit: contain; }
+        .close-btn { position: absolute; top: -50px; right: 0; color: white; font-size: 40px; cursor: pointer; }
+        .nav-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(255,255,255,0.1); color: white; border: none; padding: 20px;
+            cursor: pointer; font-size: 24px; border-radius: 50%;
+        }
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .prev-btn { left: -80px; }
+        .next-btn { right: -80px; }
+
+        @media (max-width: 768px) {
+            .navbar { padding: 20px; }
+            .zigzag-item, .zigzag-item:nth-child(even) { flex-direction: column; text-align: center; gap: 40px; }
+            .gallery-slide img, .view-gallery-slide img { height: 300px; }
+            .prev-btn { left: -40px; }
+            .next-btn { right: -40px; }
+            .view-gallery-title { font-size: 32px; }
+            .view-gallery-prev, .view-gallery-next { padding: 10px 16px; font-size: 18px; }
+        }
+
+        .animate { opacity: 0; animation: fadeInUp 0.8s ease-out forwards; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .delay-nav { animation-delay: 0.2s; }
+        .delay-1 { animation-delay: 0.5s; }
+        .delay-2 { animation-delay: 0.7s; }
+        .delay-3 { animation-delay: 0.9s; }
+        .delay-4 { animation-delay: 1.1s; }
+    </style>
+</head>
+<body>
+    <div class="bg-animations">
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape triangle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape triangle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+        <div class="shape square"></div>
+        <div class="shape circle"></div>
+    </div>
+
+    <nav class="navbar animate delay-nav">
+        <div class="logo-container" onclick="goToHome()">
+            <div class="logo">BAROZA</div>
+        </div>
+        <button class="lang-btn" id="btn-lang" onclick="toggleLang()">🇹🇭 TH</button>
+    </nav>
+
+    <div class="hero">
+        <h1 class="animate delay-1" id="hero-title">บ้านแฝด</h1>
+        <p class="animate delay-2" id="hero-text">บ้านแฝดที่สงบเงียบอากาศดีธรรมชาติสวยงาม</p>
+        <div class="sub-text animate delay-3" id="user-stats">
+            ห้องครัวกว้าง 18.5 ตร.ม. พร้อมอุปกรณ์ทำอาหารและมีแอร์ภายในห้องครัว ห้องนอนกว้าง 14.4 ตร.ม. พร้อมห้องน้ำในตัว ห้องน้ำกว้าง 5.4 ตร.ม. พร้อมเครื่องทำน้ำอุ่น
+        </div>
+        <div class="toggle-container animate delay-4">
+            <button class="mode-btn active" id="day-btn" onclick="setMode('day')">☀️ กลางวัน</button>
+            <button class="mode-btn" id="night-btn" onclick="setMode('night')">🌙 กลางคืน</button>
+        </div>
+    </div>
+
+    <div class="zigzag-container">
+        <div class="zigzag-item">
+            <div class="gallery-container" data-gallery="front">
+                <div class="gallery-slider">
+                    <button class="gallery-prev" onclick="changeGallerySlide('front', -1)">❮</button>
+                    <button class="gallery-next" onclick="changeGallerySlide('front', 1)">❯</button>
+                    <div class="gallery-slides" id="gallerySlides_front">
+                        <div class="gallery-slide" onclick="openLightbox('front', 0)">
+                            <img src="https://grumpy-amaranth-ky8j8svaks.edgeone.app/หน้าบ้าน.jpg" class="mode-img"
+                                 data-day="https://grumpy-amaranth-ky8j8svaks.edgeone.app/หน้าบ้าน.jpg"
+                                 data-night="https://industrial-rose-38hf8v5asn.edgeone.app/หน้าบ้านกลาคืน.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('front', 1)">
+                            <img src="https://flaky-white-2zfldy5x1b.edgeone.app/หน้าบ้าน2.jpg" class="mode-img"
+                                 data-day="https://flaky-white-2zfldy5x1b.edgeone.app/หน้าบ้าน2.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-14-618ad732-d9ab-4418-b82c-a485bc33529e.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('front', 2)">
+                            <img src="https://flexible-pink-qwvxbnmcba.edgeone.app/หน้าบ้าน4.jpgg" class="mode-img"
+                                 data-day="https://flexible-pink-qwvxbnmcba.edgeone.app/หน้าบ้าน4.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-14-3804e8c7-4531-45c5-b8c5-01447871a884.jpg">
+                        </div>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots_front"></div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2 id="z1-t">ด้านหน้าบ้าน</h2>
+                <p id="z1-p">มีธรรมชาติที่สวยบรรยากาศดีและมีสนามหญ้าให้ทำกิจกรรมต่างๆ</p>
+            </div>
+        </div>
+
+        <div class="zigzag-item">
+            <div class="gallery-container" data-gallery="kitchen">
+                <div class="gallery-slider">
+                    <button class="gallery-prev" onclick="changeGallerySlide('kitchen', -1)">❮</button>
+                    <button class="gallery-next" onclick="changeGallerySlide('kitchen', 1)">❯</button>
+                    <div class="gallery-slides" id="gallerySlides_kitchen">
+                        <div class="gallery-slide" onclick="openLightbox('kitchen', 0)">
+                            <img src="https://rude-scarlet-gzqjkq2xof.edgeone.app/ห้องครัว.jpg" class="mode-img"
+                                 data-day="https://rude-scarlet-gzqjkq2xof.edgeone.app/ห้องครัว.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-14-e9265916-b6e5-4708-aa8c-ab13d3bd86d6.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('kitchen', 1)">
+                            <img src="https://screeching-gold-khtbmd7kli.edgeone.app/ห้องครัว2.jpg" class="mode-img"
+                                 data-day="https://screeching-gold-khtbmd7kli.edgeone.app/ห้องครัว2.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-14-ece67ed8-87f8-4e84-8f7c-d965cb7d3d48.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('kitchen', 2)">
+                            <img src="https://crude-salmon-bwqwezxqld.edgeone.app/ห้องครัว3.jpg" class="mode-img"
+                                 data-day="https://crude-salmon-bwqwezxqld.edgeone.app/ห้องครัว3.jpg"
+                                 data-night="https://cdn.phototourl.com/member/2026-05-14-7a5b2de2-254c-45b1-86de-234e1dd80713.jpg">
+                        </div>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots_kitchen"></div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2 id="z2-t">ห้องนั้งเล่น&ห้องครัว</h2>
+                <p id="z2-p">ห้องครัวขนาด 18.5 ตร.ม. มาพร้อมแอร์คอนดิชันเนอร์และอุปกรณ์ครบครัน ให้การทำอาหารเป็นเรื่องรื่นรมย์</p>
+            </div>
+        </div>
+
+        <div class="zigzag-item">
+            <div class="gallery-container" data-gallery="bedroom">
+                <div class="gallery-slider">
+                    <button class="gallery-prev" onclick="changeGallerySlide('bedroom', -1)">❮</button>
+                    <button class="gallery-next" onclick="changeGallerySlide('bedroom', 1)">❯</button>
+                    <div class="gallery-slides" id="gallerySlides_bedroom">
+                        <div class="gallery-slide" onclick="openLightbox('bedroom', 0)">
+                            <img src="https://tough-peach-hppcczlu4n.edgeone.app/ห้องนอน1.jpg" class="mode-img"
+                                 data-day="https://tough-peach-hppcczlu4n.edgeone.app/ห้องนอน1.jpg"
+                                 data-night="https://tough-peach-hppcczlu4n.edgeone.app/ห้องนอน1.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('bedroom', 1)">
+                            <img src="https://neat-lime-z6ounohzmg.edgeone.app/ห้องนอน3.jpg" class="mode-img"
+                                 data-day="https://neat-lime-z6ounohzmg.edgeone.app/ห้องนอน3.jpg"
+                                 data-night="https://neat-lime-z6ounohzmg.edgeone.app/ห้องนอน3.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('bedroom', 2)">
+                            <img src="https://parliamentary-aquamarine-hlk62b81xr.edgeone.app/ห้องนอน.jpg" class="mode-img"
+                                 data-day="https://parliamentary-aquamarine-hlk62b81xr.edgeone.app/ห้องนอน.jpg"
+                                 data-night="https://parliamentary-aquamarine-hlk62b81xr.edgeone.app/ห้องนอน.jpg">
+                        </div>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots_bedroom"></div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2 id="z3-t">ห้องนอน</h2>
+                <p id="z3-p">พื้นที่พักผ่อนขนาด 14.4 ตร.ม. พร้อมห้องน้ำในตัว ให้คุณหลับสบายในบรรยากาศที่เงียบสงบที่สุด</p>
+            </div>
+        </div>
+
+        <div class="zigzag-item">
+            <div class="gallery-container" data-gallery="bathroom">
+                <div class="gallery-slider">
+                    <button class="gallery-prev" onclick="changeGallerySlide('bathroom', -1)">❮</button>
+                    <button class="gallery-next" onclick="changeGallerySlide('bathroom', 1)">❯</button>
+                    <div class="gallery-slides" id="gallerySlides_bathroom">
+                        <div class="gallery-slide" onclick="openLightbox('bathroom', 0)">
+                            <img src="https://remote-jade-aydcegfqbu.edgeone.app/ห้องนํ้า.jpg" class="mode-img"
+                                 data-day="https://remote-jade-aydcegfqbu.edgeone.app/ห้องนํ้า.jpg"
+                                 data-night="https://remote-jade-aydcegfqbu.edgeone.app/ห้องนํ้า.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('bathroom', 1)">
+                            <img src="https://annoyed-peach-mr4e36pnak.edgeone.app/ห้องนํ้า2.jpg" class="mode-img"
+                                 data-day="https://annoyed-peach-mr4e36pnak.edgeone.app/ห้องนํ้า2.jpg"
+                                 data-night="https://annoyed-peach-mr4e36pnak.edgeone.app/ห้องนํ้า2.jpg">
+                        </div>
+                        <div class="gallery-slide" onclick="openLightbox('bathroom', 2)">
+                            <img src="https://mysterious-scarlet-jnrbbmggf5.edgeone.app/ห้องนํ้า1.jpg" class="mode-img"
+                                 data-day="https://mysterious-scarlet-jnrbbmggf5.edgeone.app/ห้องนํ้า1.jpg"
+                                 data-night="https://mysterious-scarlet-jnrbbmggf5.edgeone.app/ห้องนํ้า1.jpg">
+                        </div>
+                    </div>
+                    <div class="gallery-dots" id="galleryDots_bathroom"></div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h2 id="z4-t">ห้องน้ำดีไซน์โมเดิร์น</h2>
+                <p id="z4-p">ห้องน้ำกว้าง 5.4 ตร.ม. พร้อมเครื่องทำน้ำอุ่นและสุขภัณฑ์อย่างดีเเละห้องนํ้าอยู่ติดกับห้องนอน</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="view-gallery-section animate delay-4">
+        <h2 class="view-gallery-title" id="view-title">😶‍🌫️บรรยากาศตอนเย็นรอบบ้าน</h2>
+        <p class="view-gallery-sub" id="view-sub">บรรยากาศเเฝงไปด้วยธรรมชาติเเละความสงบ</p>
+        
+        <div class="view-gallery-container">
+            <div class="view-gallery-slider">
+                <button class="view-gallery-prev" onclick="changeViewSlide(-1)">❮</button>
+                <button class="view-gallery-next" onclick="changeViewSlide(1)">❯</button>
+                <div class="view-gallery-slides" id="viewGallerySlides">
+                    <div class="view-gallery-slide" onclick="openViewLightbox(0)">
+                        <img src="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg" class="view-img"
+                             data-day="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg"
+                             data-night="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg">
+                    </div>
+                    <div class="view-gallery-slide" onclick="openViewLightbox(1)">
+                        <img src="https://cdn.phototourl.com/member/2026-05-14-6e7ec7b3-16fa-45a4-b7c4-bc9c89e57f1f.jpg" class="view-img"
+                             data-day="https://cdn.phototourl.com/member/2026-05-14-6e7ec7b3-16fa-45a4-b7c4-bc9c89e57f1f.jpg"
+                             data-night="https://cdn.phototourl.com/member/2026-05-14-6e7ec7b3-16fa-45a4-b7c4-bc9c89e57f1f.jpg">
+                    </div>
+                    <div class="view-gallery-slide" onclick="openViewLightbox(2)">
+                        <img src="https://cdn.phototourl.com/member/2026-05-14-7fbdea86-d89e-4a4f-944f-ee25cbfb3f27.jpg" class="view-img"
+                             data-day="https://cdn.phototourl.com/member/2026-05-14-7fbdea86-d89e-4a4f-944f-ee25cbfb3f27.jpg"
+                             data-night="https://cdn.phototourl.com/member/2026-05-14-7fbdea86-d89e-4a4f-944f-ee25cbfb3f27.jpg">
+                    </div>
+                    <div class="view-gallery-slide" onclick="openViewLightbox(3)">
+                        <img src="https://cdn.phototourl.com/member/2026-05-14-187db657-f693-447f-9c73-848e5dbe1150.jpg" class="view-img"
+                             data-day="https://cdn.phototourl.com/member/2026-05-14-187db657-f693-447f-9c73-848e5dbe1150.jpg"
+                             data-night="https://cdn.phototourl.com/member/2026-05-14-187db657-f693-447f-9c73-848e5dbe1150.jpg">
+                    </div>
+                    <div class="view-gallery-slide" onclick="openViewLightbox(4)">
+                        <img src="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg" class="view-img"
+                             data-day="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg"
+                             data-night="https://defensive-apricot-vinoblmayt.edgeone.app/บรรยากาศ.jpg">
+                    </div>
+                </div>
+                <div class="view-gallery-dots" id="viewGalleryDots"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lightbox" id="lightbox">
+        <div class="lightbox-content">
+            <span class="close-btn" onclick="closeLightbox()">&times;</span>
+            <button class="nav-btn prev-btn" onclick="changeLightboxImage(-1)">&#10094;</button>
+            <img src="" class="lightbox-img" id="lightbox-img">
+            <button class="nav-btn next-btn" onclick="changeLightboxImage(1)">&#10095;</button>
+        </div>
+    </div>
+
+    <script>
+        let isThai = true;
+        
+        let galleries = {
+            front: { images: [], currentIndex: 0, currentSlide: 0 },
+            kitchen: { images: [], currentIndex: 0, currentSlide: 0 },
+            bedroom: { images: [], currentIndex: 0, currentSlide: 0 },
+            bathroom: { images: [], currentIndex: 0, currentSlide: 0 }
+        };
+        
+        let viewImages = [];
+        let viewCurrentIndex = 0;
+        let viewCurrentSlide = 0;
+        
+        let currentGallery = 'front';
+        let isViewGalleryActive = false;
+
+        function goToHome() {
+            window.location.href = 'baroza.html';
+        }
+
+        function loadAllImages() {
+            for (let g in galleries) {
+                const slides = document.querySelectorAll(`#gallerySlides_${g} .mode-img`);
+                galleries[g].images = Array.from(slides);
+                initGalleryDots(g);
+            }
+            const viewSlides = document.querySelectorAll('#viewGallerySlides .view-img');
+            viewImages = Array.from(viewSlides);
+            initViewDots();
+        }
+
+        function initViewDots() {
+            const slides = document.querySelectorAll('#viewGallerySlides .view-gallery-slide');
+            const dotsContainer = document.getElementById('viewGalleryDots');
+            if (!dotsContainer) return;
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('view-dot');
+                if (i === viewCurrentSlide) dot.classList.add('active');
+                dot.onclick = () => {
+                    viewCurrentSlide = i;
+                    updateViewGallery();
+                };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function updateViewGallery() {
+            const slidesContainer = document.getElementById('viewGallerySlides');
+            const dots = document.querySelectorAll('.view-dot');
+            slidesContainer.style.transform = `translateX(-${viewCurrentSlide * 100}%)`;
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === viewCurrentSlide);
+            });
+        }
+
+        function changeViewSlide(direction) {
+            const slides = document.querySelectorAll('#viewGallerySlides .view-gallery-slide');
+            const total = slides.length;
+            viewCurrentSlide = (viewCurrentSlide + direction + total) % total;
+            updateViewGallery();
+        }
+
+        function openViewLightbox(index) {
+            isViewGalleryActive = true;
+            viewCurrentIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            if (viewImages[viewCurrentIndex]) {
+                lightboxImg.src = viewImages[viewCurrentIndex].src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function changeGallerySlide(galleryId, direction) {
+            const slides = document.querySelectorAll(`#gallerySlides_${galleryId} .gallery-slide`);
+            const total = slides.length;
+            galleries[galleryId].currentSlide = (galleries[galleryId].currentSlide + direction + total) % total;
+            updateGallery(galleryId);
+        }
+
+        function updateGallery(galleryId) {
+            const slidesContainer = document.getElementById(`gallerySlides_${galleryId}`);
+            const dots = document.querySelectorAll(`#galleryDots_${galleryId} .dot`);
+            const current = galleries[galleryId].currentSlide;
+            if (slidesContainer) {
+                slidesContainer.style.transform = `translateX(-${current * 100}%)`;
+            }
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === current);
+            });
+        }
+
+        function initGalleryDots(galleryId) {
+            const slides = document.querySelectorAll(`#gallerySlides_${galleryId} .gallery-slide`);
+            const dotsContainer = document.getElementById(`galleryDots_${galleryId}`);
+            if (!dotsContainer) return;
+            dotsContainer.innerHTML = '';
+            slides.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.classList.add('dot');
+                if (i === galleries[galleryId].currentSlide) dot.classList.add('active');
+                dot.onclick = () => {
+                    galleries[galleryId].currentSlide = i;
+                    updateGallery(galleryId);
+                };
+                dotsContainer.appendChild(dot);
+            });
+        }
+
+        function openLightbox(galleryId, index) {
+            isViewGalleryActive = false;
+            currentGallery = galleryId;
+            galleries[galleryId].currentIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const imgs = galleries[galleryId].images;
+            if (imgs[index]) {
+                lightboxImg.src = imgs[index].src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function changeLightboxImage(step) {
+            if (isViewGalleryActive) {
+                viewCurrentIndex += step;
+                if (viewCurrentIndex >= viewImages.length) viewCurrentIndex = 0;
+                if (viewCurrentIndex < 0) viewCurrentIndex = viewImages.length - 1;
+                document.getElementById('lightbox-img').src = viewImages[viewCurrentIndex].src;
+            } else {
+                const g = galleries[currentGallery];
+                if (!g.images.length) return;
+                g.currentIndex += step;
+                if (g.currentIndex >= g.images.length) g.currentIndex = 0;
+                if (g.currentIndex < 0) g.currentIndex = g.images.length - 1;
+                document.getElementById('lightbox-img').src = g.images[g.currentIndex].src;
+            }
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        function setMode(mode) {
+            const body = document.body;
+            const dayBtn = document.getElementById('day-btn');
+            const nightBtn = document.getElementById('night-btn');
+            const allImages = document.querySelectorAll('.mode-img, .view-img');
+
+            if (mode === 'night') {
+                body.classList.add('night-mode');
+                nightBtn.classList.add('active');
+                dayBtn.classList.remove('active');
+                allImages.forEach(img => {
+                    const nightSrc = img.getAttribute('data-night');
+                    if (nightSrc) img.src = nightSrc;
+                });
+            } else {
+                body.classList.remove('night-mode');
+                dayBtn.classList.add('active');
+                nightBtn.classList.remove('active');
+                allImages.forEach(img => {
+                    const daySrc = img.getAttribute('data-day');
+                    if (daySrc) img.src = daySrc;
+                });
+            }
+            if (document.getElementById('lightbox').classList.contains('active')) {
+                if (isViewGalleryActive) {
+                    document.getElementById('lightbox-img').src = viewImages[viewCurrentIndex].src;
+                } else {
+                    const g = galleries[currentGallery];
+                    if (g.images[g.currentIndex]) {
+                        document.getElementById('lightbox-img').src = g.images[g.currentIndex].src;
+                    }
+                }
+            }
+            for (let g in galleries) {
+                updateGallery(g);
+            }
+        }
+
+        function toggleLang() {
+            isThai = !isThai;
+            const btnLang = document.getElementById('btn-lang');
+            const heroTitle = document.getElementById('hero-title');
+            const heroText = document.getElementById('hero-text');
+            const userStats = document.getElementById('user-stats');
+            const dayBtn = document.getElementById('day-btn');
+            const nightBtn = document.getElementById('night-btn');
+            const viewTitle = document.getElementById('view-title');
+            const viewSub = document.getElementById('view-sub');
+            
+            const z1t = document.getElementById('z1-t'), z1p = document.getElementById('z1-p');
+            const z2t = document.getElementById('z2-t'), z2p = document.getElementById('z2-p');
+            const z3t = document.getElementById('z3-t'), z3p = document.getElementById('z3-p');
+            const z4t = document.getElementById('z4-t'), z4p = document.getElementById('z4-p');
+
+            if (isThai) {
+                btnLang.innerText = "🇹🇭 TH";
+                heroTitle.innerText = "บ้านแฝด";
+                heroText.innerText = "บ้านแฝดที่สงบเงียบอากาศดีธรรมชาติสวยงาม";
+                userStats.innerText = "ห้องครัวกว้าง 18.5 ตร.ม. พร้อมอุปกรณ์ทำอาหารและมีแอร์ภายในห้องครัว ห้องนอนกว้าง 14.4 ตร.ม. พร้อมห้องน้ำในตัว ห้องน้ำกว้าง 5.4 ตร.ม. พร้อมเครื่องทำน้ำอุ่น";
+                dayBtn.innerText = "☀️ กลางวัน";
+                nightBtn.innerText = "🌙 กลางคืน";
+                viewTitle.innerText = "😶‍🌫️บรรยากาศตอนเย็นรอบบ้าน";
+                viewSub.innerText = "ชมวิวทิวทัศน์รอบโครงการ บรรยากาศธรรมชาติสุดผ่อนคลาย";
+                z1t.innerText = "ด้านหน้าบ้าน"; z1p.innerText = "มีธรรมชาติที่สวยบรรยากาศดีและมีสนามหญ้าให้ทำกิจกรรมต่างๆ";
+                z2t.innerText = "ห้องนั้งเล่น&ห้องครัว"; z2p.innerText = "ห้องนั้งเล่น&ห้องครัวขนาด 18.5 ตร.ม. มาพร้อมเครื่องปรับอากาศและอุปกรณ์ครบครัน ให้การทำอาหารเป็นเรื่องรื่นรมย์";
+                z3t.innerText = "ห้องนอน"; z3p.innerText = "พื้นที่พักผ่อนขนาด 14.4 ตร.ม. พร้อมห้องน้ำในตัว ให้คุณหลับสบายในบรรยากาศที่เงียบสงบที่สุด";
+                z4t.innerText = "ห้องน้ำดีไซน์โมเดิร์น"; z4p.innerText = "ห้องน้ำกว้าง 5.4 ตร.ม. พร้อมเครื่องทำน้ำอุ่นและสุขภัณฑ์อย่างดีเเละห้องนํ้าอยู่ติดกับห้องนอน";
+            } else {
+                btnLang.innerText = "🇺🇸 EN";
+                heroTitle.innerText = "Twin House";
+                heroText.innerText = "A peaceful twin house with good air and beautiful nature.";
+                userStats.innerText = "Spacious 18.5 sq.m. kitchen with AC, 14.4 sq.m. bedroom with en-suite, and 5.4 sq.m. bathroom.";
+                dayBtn.innerText = "☀️ Day";
+                nightBtn.innerText = "🌙 Night";
+                viewTitle.innerText = "😶‍🌫️The evening atmosphere around the house.";
+                viewSub.innerText = "Explore the beautiful nature and relaxing atmosphere around the project.";
+                z1t.innerText = "Front Yard"; z1p.innerText = "Beautiful nature, great atmosphere, and a green lawn for activities.";
+                z2t.innerText = "Living Room & Kitchen"; z2p.innerText = "Living room & kitchen, 18.5 sq.m., equipped with air conditioning and complete amenities, making cooking a delightful experience.";
+                z3t.innerText = "Bedroom"; z3p.innerText = "14.4 sq.m. private retreat with en-suite bathroom.";
+                z4t.innerText = "Modern Bathroom"; z4p.innerText = "The bathroom is 5.4 square meters, equipped with a water heater and high-quality sanitary ware, and is adjacent to the bedroom.";
+            }
+        }
+
+        document.getElementById('lightbox').addEventListener('click', function(e) {
+            if (e.target.id === 'lightbox') closeLightbox();
+        });
+
+        window.onload = () => {
+            loadAllImages();
+        };
+    </script>
+</body>
+</html>
